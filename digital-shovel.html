@@ -39,6 +39,18 @@
             <span class="navbar__back-text">Back</span>
         </a>
 
+        <div class="navbar__toggle-buttons">
+            <span class="navbar__toggle-indicator" aria-hidden="true"></span>
+            <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
+                aria-controls="panel-overview" aria-selected="true">
+                Info
+            </button>
+            <button type="button" class="navbar__toggle-item" role="tab" id="tab-designs" aria-controls="panel-designs"
+                aria-selected="false" tabindex="-1">
+                Work
+            </button>
+        </div>
+
         <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
             <div class="subnav-stack">
                 <ul class="subnav subnav--show">
@@ -55,18 +67,6 @@
                         <a href="#slack-emojis" class="subnav__item">Slack Emojis</a>
                     </li>
                 </ul>
-            </div>
-
-            <div class="navbar__toggle-buttons">
-                <span class="navbar__toggle-indicator" aria-hidden="true"></span>
-                <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab"
-                    id="tab-overview" aria-controls="panel-overview" aria-selected="true">
-                    Info
-                </button>
-                <button type="button" class="navbar__toggle-item" role="tab" id="tab-designs"
-                    aria-controls="panel-designs" aria-selected="false" tabindex="-1">
-                    Design
-                </button>
             </div>
         </div>
     </nav>
@@ -434,7 +434,7 @@
                                                 fill="white" />
                                         </svg>
                                         Old Website
-                                        <span class="text--subtle">(image)</span></button>
+                                        <span class="text--subtle">(screenshot)</span></button>
                                 </div>
                                 <div class="browser__url-container">
                                     <div class="browser__url">

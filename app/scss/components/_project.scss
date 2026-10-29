@@ -212,9 +212,50 @@
         }
 
         &__img-container {
+            position: relative;
             width: 100%;
             overflow-y: scroll;
             max-height: 600px;
+
+            &::before {
+                content: 'scroll for more';
+                position: absolute;
+                bottom: 3.5rem;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+                font-size: 0.75rem;
+                color: rgba(255, 255, 255, 0.6);
+                white-space: nowrap;
+                letter-spacing: 0.05em;
+                text-transform: lowercase;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 1rem;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 1rem;
+                height: 1rem;
+                background-image: url('data:image/svg+xml;utf8,<svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 1L7.95455 6L2.5 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                animation: scroll-indicator 2s ease-in-out infinite;
+            }
+
+            @keyframes scroll-indicator {
+
+                0%,
+                100% {
+                    transform: translateX(-50%) translateY(0) rotate(90deg);
+                }
+
+                50% {
+                    transform: translateX(-50%) translateY(-0.5rem) rotate(90deg);
+                }
+            }
 
             img {
                 display: block;
@@ -238,14 +279,14 @@
             padding: 0.5rem 1rem;
             font-family: Geist, sans-serif;
             color: var(--blue-300);
-            background: var(--blue-900);
+            background: var(--blue-800);
             cursor: pointer;
             border: 0;
             border-radius: 1.5rem;
             transition: background-color 0.1s ease, padding 0.1s ease, border-radius 0.1s ease;
 
             &:hover {
-                background-color: var(--blue-800);
+                background-color: var(--blue-700);
             }
 
             svg path {
@@ -260,6 +301,10 @@
 
                 svg path {
                     fill: var(--blue-100);
+                }
+
+                &:hover {
+                    background-color: var(--blue-800);
                 }
             }
         }

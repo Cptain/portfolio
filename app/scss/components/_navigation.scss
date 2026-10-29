@@ -29,8 +29,9 @@
 }
 
 .navbar {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
     position: sticky;
     top: 2rem;
     z-index: 99999;
@@ -52,6 +53,7 @@
         align-items: center;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
+        width: fit-content;
 
         @include breakpoint-down(md) {
             &-text {
@@ -68,6 +70,7 @@
             font-size: 0.875rem;
             font-weight: 500;
             color: var(--blue-100);
+            text-shadow: 0 1px 1px var(--blue-1000);
 
             @include breakpoint-down(xsm) {
                 font-size: 0.75rem;
@@ -85,8 +88,10 @@
     &__toggle {
         display: flex;
         align-items: center;
+        justify-self: end;
         gap: 1rem;
-        padding: 0.5rem 0.5rem 0.5rem 1rem;
+        padding: 0.5rem 1rem;
+        width: fit-content;
 
         @include breakpoint-down(md) {
             padding: 0.5rem;
@@ -107,8 +112,18 @@
             position: relative;
             display: flex;
             align-items: center;
+            justify-self: center;
             border: .0625rem solid color-mix(in srgb, var(--blue-100) 5%, transparent);
             border-radius: 100vh;
+            width: fit-content;
+            height: 100%;
+            background-color: color-mix(in srgb, var(--blue-100) 5%, transparent);
+            backdrop-filter: blur(1rem);
+            transition: transform .3s ease;
+
+            &--scrolled {
+                transform: translateY(-10vh) scale(0.8);
+            }
         }
 
         &-indicator {
@@ -118,7 +133,7 @@
             height: 100%;
             border-radius: 100vh;
             background-color: var(--blue-100);
-            transition: transform 0.3s ease, width 0.3s ease;
+            transition: transform .3s ease, width .3s ease;
             z-index: 0;
 
             @media (prefers-reduced-motion: reduce) {
@@ -130,15 +145,17 @@
             position: relative;
             z-index: 1;
             font-family: var(--font-primary);
-            font-size: 0.875rem;
-            font-weight: 500;
-            padding: 0.25rem 0.75rem;
-            color: color-mix(in srgb, var(--blue-100) 80%, transparent);
-            background-color: transparent;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            color: var(--blue-100);
+            text-shadow: 0 1px 1px var(--blue-1000);
+            background-color: rgba(0, 0, 0, 0);
             border: none;
             border-radius: 100vh;
             cursor: pointer;
-            transition: color 0.3s ease;
+            transition: color .3s ease;
+            line-height: 1;
 
             &:hover:not(.navbar__toggle-item--active) {
                 color: var(--blue-100);
@@ -151,6 +168,7 @@
 
         &-item--active {
             color: var(--blue-1000);
+            text-shadow: none;
         }
     }
 }
@@ -185,7 +203,8 @@
         font-family: var(--font-primary);
         font-size: 0.75rem;
         font-weight: 500;
-        color: color-mix(in srgb, var(--blue-300) 80%, transparent);
+        color: var(--blue-300);
+        text-shadow: 0 1px 1px var(--blue-1000);
         background-color: transparent;
         border: none;
         cursor: pointer;

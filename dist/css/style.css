@@ -26,8 +26,8 @@ html {
 }
 
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -651,8 +651,9 @@ li {
 }
 
 .navbar {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
   position: sticky;
   top: 2rem;
   z-index: 99999;
@@ -673,6 +674,8 @@ li {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
+  width: -moz-fit-content;
+  width: fit-content;
 }
 @media (max-width: 767px) {
   .navbar__back-text {
@@ -689,6 +692,7 @@ li {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--blue-100);
+  text-shadow: 0 1px 1px var(--blue-1000);
 }
 @media (max-width: 377px) {
   .navbar__back-text {
@@ -704,8 +708,11 @@ li {
 .navbar__toggle {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 1rem;
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  padding: 0.5rem 1rem;
+  width: -moz-fit-content;
+  width: fit-content;
 }
 @media (max-width: 767px) {
   .navbar__toggle {
@@ -727,8 +734,18 @@ li {
   position: relative;
   display: flex;
   align-items: center;
+  justify-self: center;
   border: 0.0625rem solid color-mix(in srgb, var(--blue-100) 5%, transparent);
   border-radius: 100vh;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 100%;
+  background-color: color-mix(in srgb, var(--blue-100) 5%, transparent);
+  backdrop-filter: blur(1rem);
+  transition: transform 0.3s ease;
+}
+.navbar__toggle-buttons--scrolled {
+  transform: translateY(-10vh) scale(0.8);
 }
 .navbar__toggle-indicator {
   position: absolute;
@@ -749,15 +766,17 @@ li {
   position: relative;
   z-index: 1;
   font-family: var(--font-primary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  padding: 0.25rem 0.75rem;
-  color: color-mix(in srgb, var(--blue-100) 80%, transparent);
-  background-color: transparent;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+  color: var(--blue-100);
+  text-shadow: 0 1px 1px var(--blue-1000);
+  background-color: rgba(0, 0, 0, 0);
   border: none;
   border-radius: 100vh;
   cursor: pointer;
   transition: color 0.3s ease;
+  line-height: 1;
 }
 .navbar__toggle-item:hover:not(.navbar__toggle-item--active) {
   color: var(--blue-100);
@@ -769,6 +788,7 @@ li {
 }
 .navbar__toggle-item--active {
   color: var(--blue-1000);
+  text-shadow: none;
 }
 
 .subnav {
@@ -800,7 +820,8 @@ li {
   font-family: var(--font-primary);
   font-size: 0.75rem;
   font-weight: 500;
-  color: color-mix(in srgb, var(--blue-300) 80%, transparent);
+  color: var(--blue-300);
+  text-shadow: 0 1px 1px var(--blue-1000);
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -1225,11 +1246,13 @@ li {
 **--------------------**/
 *[data-tag]::before {
   content: "";
-  height: 14px;
-  width: 14px;
+  height: 16px;
+  width: 16px;
   position: absolute;
   background-repeat: no-repeat;
-  transform: translateX(-19px);
+  background-size: contain;
+  background-position: center;
+  transform: translateX(-21px);
 }
 
 [data-tag=html]::before {
@@ -1507,9 +1530,44 @@ li {
   flex-direction: column;
 }
 .ui-ux .browser__img-container {
+  position: relative;
   width: 100%;
   overflow-y: scroll;
   max-height: 600px;
+}
+.ui-ux .browser__img-container::before {
+  content: "scroll for more";
+  position: absolute;
+  bottom: 3.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+}
+.ui-ux .browser__img-container::after {
+  content: "";
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1rem;
+  height: 1rem;
+  background-image: url('data:image/svg+xml;utf8,<svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 1L7.95455 6L2.5 11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+@keyframes scroll-indicator {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-0.5rem) rotate(90deg);
+  }
 }
 .ui-ux .browser__img-container img {
   display: block;
@@ -1531,14 +1589,14 @@ li {
   padding: 0.5rem 1rem;
   font-family: Geist, sans-serif;
   color: var(--blue-300);
-  background: var(--blue-900);
+  background: var(--blue-800);
   cursor: pointer;
   border: 0;
   border-radius: 1.5rem;
   transition: background-color 0.1s ease, padding 0.1s ease, border-radius 0.1s ease;
 }
 .ui-ux .browser__tab:hover {
-  background-color: var(--blue-800);
+  background-color: var(--blue-700);
 }
 .ui-ux .browser__tab svg path {
   fill: color-mix(in srgb, var(--blue-100) 30%, transparent);
@@ -1551,6 +1609,9 @@ li {
 }
 .ui-ux .browser__tab--active svg path {
   fill: var(--blue-100);
+}
+.ui-ux .browser__tab--active:hover {
+  background-color: var(--blue-800);
 }
 .ui-ux .browser__url {
   display: flex;

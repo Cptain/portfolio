@@ -205,3 +205,23 @@ document.querySelector('.navbar__toggle').addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') list[(i - 1 + list.length) % list.length].focus();
     if (e.key === 'Enter' || e.key === ' ') activate(document.activeElement);
 });
+
+// Add scroll listener to update navbar toggle buttons styles
+const toggleButtons = document.querySelector('.navbar__toggle-buttons');
+let lastScrollY = 0;
+window.addEventListener('scroll', () => {
+    if (toggleButtons) {
+        const currentScrollY = window.scrollY;
+        const isScrollingDown = currentScrollY > lastScrollY;
+        
+        if (currentScrollY === 0) {
+            toggleButtons.classList.remove('navbar__toggle-buttons--scrolled');
+        } else if (isScrollingDown) {
+            toggleButtons.classList.add('navbar__toggle-buttons--scrolled');
+        } else {
+            toggleButtons.classList.remove('navbar__toggle-buttons--scrolled');
+        }
+        
+        lastScrollY = currentScrollY;
+    }
+});

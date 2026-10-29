@@ -4,11 +4,13 @@
 
 *[data-tag]::before {
     content: "";
-    height: 14px;
-    width: 14px;
+    height: 16px;
+    width: 16px;
     position: absolute;
     background-repeat: no-repeat;
-    transform: translateX(-19px);
+    background-size: contain;
+    background-position: center;
+    transform: translateX(-21px);
 }
 
 [data-tag="html"] {
