@@ -94,7 +94,7 @@
         width: fit-content;
 
         @include breakpoint-down(md) {
-            padding: 0.5rem;
+            display: none;
         }
 
         &-container {

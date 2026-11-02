@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Caveat:wght@400..700&display=swap"
     rel="stylesheet">
 
   <!-- Geist Font -->
@@ -26,371 +26,300 @@
     rel="stylesheet">
 
   <script defer src="dist/js/script.min.js"></script>
-
+  <script defer src="dist/js/tabs.min.js"></script>
 </head>
 
 <body>
-
-  <!-- 
-  A big thank you to Slawomir Chodnicki for his guide in understanding how to build this mesmerizing starry background.
-  https://betterprogramming.pub/fun-with-html-canvas-lets-create-a-star-field-a46b0fed5002
-  -->
   <canvas id="canvas"></canvas>
 
-  <aside class="sidebar">
+  <nav class="navbar">
+    <a class="navbar__back" href="index.html">
+      <img class="navbar__icon" src="img/icons/icon-arrow-short-left.svg" alt="Back Icon" />
+      <span class="navbar__back-text">Back</span>
+    </a>
 
-    <!-- Header -->
-
-    <header class="header">
-      <img class="header__logo" src="img/project/vervendo/logo_vervendo_combination_tagline_vertical_light-blue.svg"
-        alt="Vervendo Logo">
-    </header>
-
-    <!-- About -->
-
-    <div class="about">
-      <div class="flex flex-col gap-03">
-        <h4 class="about__heading">About Vervendo</h4>
-        <span class="about__subheading">Online Booking Platform</span>
-      </div>
-      <p class="about__body">
-        A startup company building an innovative online booking platform to personalize and enhance travelling
-        experiences.
-      </p>
-      <p class="about__body">
-        Using a simple, smartly designed user-friendly reservation platform where travelers can access and
-        interact
-        with hoteliers to personalized custom-made deals based on the traveler's needs. It's focused on the
-        Chania
-        (Crete, Greece) market with plans for expanding to all of Crete.
-      </p>
-      <p class="about__body">
-        Vervendo relieves travellers from doing all the legwork of searching and comparing prices and
-        accommodations
-        to they match their ideal needs.
-      </p>
+    <div class="navbar__toggle-buttons">
+      <span class="navbar__toggle-indicator" aria-hidden="true"></span>
+      <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
+        aria-controls="panel-overview" aria-selected="true">
+        Info
+      </button>
+      <button type="button" class="navbar__toggle-item" role="tab" id="tab-designs" aria-controls="panel-designs"
+        aria-selected="false" tabindex="-1">
+        Work
+      </button>
     </div>
+
+    <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
+      <div class="subnav-stack">
+        <ul class="subnav subnav--show">
+          <li><a href="#roles" class="subnav__item">Roles</a></li>
+          <li><a href="#colours" class="subnav__item">Colours</a></li>
+          <li><a href="#typography" class="subnav__item">Typography</a></li>
+          <li><a href="#contact" class="subnav__item">Contact</a></li>
+        </ul>
+        <ul class="subnav subnav--hidden">
+          <li><a href="#how-it-works" class="subnav__item">How It Works</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="project">
+
+    <img class="project__logo" src="img/project/vervendo/logo_vervendo_combination_tagline_vertical_light-blue.svg" alt="Vervendo Logo">
+
+    <section class="project__overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+      <!-- Roles -->
+      <div id="roles" class="container">
+        <h2 class="section__heading">My Roles</h2>
+        <div class="roles">
+          <div class="roles__primary grid grid--2-col gap-2">
+            <div class="roles__container">
+              <div class="roles__heading">
+                <img src="img/icons/icon-ui.svg" alt="Icon for UI/UX">
+                <h3 class="roles__heading roles__heading--primary">UI/UX</h3>
+              </div>
+              <div class="roles__body">
+                <p>Responsible for designing an intuitive and smooth UI/UX for all devices. Designed
+                  an independent experience for the mobile version of the website, a new desktop
+                  version,
+                  added
+                  responsiveness for tablet and mobile.</p>
+              </div>
+            </div>
+            <div class="roles__container">
+              <div class="roles__heading">
+                <img src="img/icons/icon-brackets.svg" alt="Icon for Coding">
+                <h3 class="roles__heading roles__heading--primary">Front-end</h3>
+              </div>
+              <div class="roles__body">
+                <p>Wrote maintainable and modern code to build UI components, animations and display
+                  back-end data dynamically.</p>
+              </div>
+            </div>
+          </div>
+          <div class="roles__secondary">
+            <div class="grid grid--2-col gap-2">
+              <div class="roles__container">
+                <div class="roles__heading">
+                  <img src="img/icons/icon-animation.svg" alt="Icon for Animation">
+                  <h3 class="roles__heading roles__heading--primary">Animation</h3>
+                </div>
+                <div class="roles__body">
+                  <p>Designed and animated an illustration showing the process that follows after
+                    sending a request for offers successfully.</p>
+                </div>
+              </div>
+              <div class="roles__container">
+                <div class="roles__heading">
+                  <img src="img/icons/icon-graphics.svg" alt="Icon for Graphics">
+                  <h3 class="roles__heading roles__heading--primary">Graphics</h3>
+                </div>
+                <div class="roles__body">
+                  <p>Designed illustrations and icons for the website, advertisement campaigns,
+                    presentations, and other documents.</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid--2-col gap-2">
+              <div class="roles__container">
+                <div class="roles__heading">
+                  <img src="img/icons/icon-brand.svg" alt="Icon for Branding">
+                  <h3 class="roles__heading roles__heading--primary">Branding</h3>
+                </div>
+                <div class="roles__body">
+                  <p>The logo and a primary color already established when I joined Vervendo. My
+                    role
+                    was to research and decide on additional colors; create logo variations and a
+                    tagline;
+                    develop a type
+                    system; write content for the website and ads.</p>
+                </div>
+              </div>
+              <div class="roles__container">
+                <div class="roles__heading">
+                  <img src="img/icons/icon-ad.svg" alt="Icon for Ad Campaigns">
+                  <h3 class="roles__heading roles__heading--primary">Ad Campaigns</h3>
+                </div>
+                <div class="roles__body">
+                  <p>Created illustrations and animations, edited sound effects and music, wrote a
+                    voiceover script, and decided on a direction and target audience for social
+                    media
+                    campaigns.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+      <!-- Colours -->
+      <div id="colours" class="container">
+        <h2 class="section__heading">Color Palette</h2>
+        <div class="palette__summary">
+          <div class="flex gap-2 palette__summary-overview">
+            <div class="palette__summary-description">
+              <p class="palette__description">When I started at Vervendo the primary blue color was
+                already part
+                of the
+                brand.</p>
+              <p class="palette__description">We wanted to enrich the palette to match the atmosphere and
+                energy
+                of
+                vacations by
+                making a transition towards a split complimentary combination.</p>
+              <p class="palette__description">There was an addition of a vibrant pink and yellow to our
+                palette.
+              </p>
+            </div>
+            <div class="palette__summary-swatches">
+              <div class="palette__swatches-item palette--vervendo-white palette__swatches-item--stroke">
+              </div>
+              <div class="palette__swatches-item palette--vervendo-blue"></div>
+              <div class="palette__swatches-item palette--vervendo-pink"></div>
+              <div class="palette__swatches-item palette--vervendo-yellow"></div>
+              <div class="palette__swatches-item palette--vervendo-gold"></div>
+            </div>
+          </div>
+          <div class="palette__summary-distribution">
+            <h4 class="palette__distribution-heading">Color Distribution</h4>
+            <div class="palette__distribution-bars palette__distribution-bars--vervendo">
+              <div class="palette--vervendo-white palette__swatches-item--stroke"></div>
+              <div class="palette--vervendo-blue"></div>
+              <div class="palette--vervendo-pink"></div>
+              <div class="palette--vervendo-yellow"></div>
+              <div class="palette--vervendo-gold"></div>
+            </div>
+          </div>
+          <div class="palette__summary-values">
+            <div class="palette__values-item">
+              <h6 class="palette__values-heading">White</h6>
+              <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
+            </div>
+            <div class="palette__values-item">
+              <h6 class="palette__values-heading">Blue</h6>
+              <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
+            </div>
+            <div class="palette__values-item">
+              <h6 class="palette__values-heading">Pink</h6>
+              <p class="palette__values-body">Used for buttons, unique offers, host notes, and
+                notifications.
+              </p>
+            </div>
+            <div class="palette__values-item">
+              <h6 class="palette__values-heading">Yellow</h6>
+              <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
+            </div>
+            <div class="palette__values-item">
+              <h6 class="palette__values-heading">Gold</h6>
+              <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+      <!-- Typography -->
+      <div id="typography" class="container">
+        <h2 class="section__heading">Typography</h2>
+        <div class="type">
+          <div class="type__container">
+            <h4 class="type__heading">Primary Font</h4>
+            <div class="type__container--name">
+              <h5 class="type__name type__name--manrope">Manrope</h5>
+              <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+              <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
+              <span class="type__chars">1234567890</span>
+            </div>
+            <ul class="type__list">
+              <li class="type__list-item">Captions</li>
+              <li class="type__list-item">Footnotes</li>
+              <li class="type__list-item">Paragraphs</li>
+              <li class="type__list-item">Secondary Buttons</li>
+              <li class="type__list-item">Headings</li>
+              <li class="type__list-item">Primary Buttons</li>
+              <li class="type__list-item">Popup Links</li>
+            </ul>
+            <div class="type__container--body">
+              <p class="type__body">As part of the brand refresh, we changed our font from Roboto to
+                Manrope.
+              </p>
+              <p class="type__body">Manrope provided the flexibility of both latin and greek characters,
+                which
+                was a
+                helpful asset for a greek company.</p>
+              <p class="type__body">As a wider and cleaner font, it served our goal of creating a smooth
+                and
+                engaging
+                environment for our users.</p>
+            </div>
+          </div>
+          <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
+          <div class="type__container">
+            <h4 class="type__heading">Display Font</h4>
+            <div class="type__container--name">
+              <h5 class="type__name type__name--caveat">Caveat</h5>
+              <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+              <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
+              <span class="type__chars">1234567890</span>
+            </div>
+            <ul class="type__list">
+              <li class="type__list-item">Subheadings</li>
+              <li class="type__list-item">Quotes</li>
+              <li class="type__list-item">Page Titles</li>
+            </ul>
+            <div class="type__container--body">
+              <p class="type__body">To add some warmth, quirkiness, and excitement to our type, we
+                included a
+                complimentary font with a handwritten/cursive style, named Caveat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project__designs" role="tabpanel" id="panel-designs" aria-labelledby="tab-designs" hidden>
+      <!-- How it Works -->
+      <div id="how-it-works" class="container">
+        <h2 class="section__heading">How Vervendo Works</h2>
+        <p class="content__body">
+          Through a quick form the traveller can personalize their vacations. Their request is filtered and
+          sent
+          to
+          all matching hosts.
+        </p>
+        <img src="img/project/vervendo/mockup-send-request.svg"
+          alt="Illustration showing the process of sending a request for offers">
+        <p class="content__body">
+          Hosts respond to travelers' requests by creating unique offers that include price discounts,
+          services,
+          experiences, and a note with any additional details.
+        </p>
+        <img src="img/project/vervendo/mockup-send-request.svg"
+          alt="Illustration showing the process of sending a request for offers">
+        <p class="content__body">
+          The travellers get notified with every unique offer received and can compare them easily through
+          their
+          dashboard before deciding which one to choose.
+        </p>
+      </div>
+    </section>
 
     <!-- Contact -->
-
-    <section class="contact">
-      <div class="contact__social flex ai-c gap-2">
-        <a href="mailto:nicholaspanayotakos@gmail.com" target="_blank">
-          <img src="img/icons/icon-email.svg" alt="Send Email Icon"></a>
-        <a href="https://github.com/Cptain" target="_blank">
-          <img src="img/icons/icon-github.svg" alt="Github Icon"></a>
-        <a href="https://www.linkedin.com/in/captaindesign/" target="_blank">
-          <img src="img/icons/icon-linked.svg" alt="LinkedIn Icon"></a>
-      </div>
-
-      <a class="contact__logo" href="index.html">
-        <img class="navbar__logo" src="img/logo-captain.svg" alt="Captain Design Logo">
-        <img class="navbar__logo navbar__logo--mobile" src="img/symbol-captain.svg" alt="Captain Design Symbol">
-      </a>
-    </section>
-  </aside>
-
-  <main class="content">
-
-    <!-- My Roles -->
-
-    <section class="container">
-      <h2 class="section__heading">My Roles</h2>
-      <div class="roles">
-        <div class="roles__primary">
-          <div class="roles__container">
-            <div class="roles__heading">
-              <img src="img/icons/icon-ui.svg" alt="Icon for UI/UX">
-              <h3 class="roles__heading roles__heading--primary">UI/UX</h3>
-            </div>
-            <div class="roles__body">
-              <p>Responsible for designing an intuitive and smooth UI/UX for all devices. Designed
-                an independent experience for the mobile version of the website, a new desktop version,
-                added
-                responsiveness for tablet and mobile.</p>
-            </div>
-          </div>
-          <div class="roles__container">
-            <div class="roles__heading">
-              <img src="img/icons/icon-brackets.svg" alt="Icon for Coding">
-              <h3 class="roles__heading roles__heading--primary">Front-end</h3>
-            </div>
-            <div class="roles__body">
-              <p>Wrote maintainable and modern code to build UI components, animations and display
-                back-end data dynamically.</p>
-            </div>
-          </div>
-        </div>
-        <div class="roles__secondary">
-          <div class="roles__container">
-            <div class="roles__heading">
-              <img src="img/icons/icon-animation.svg" alt="Icon for Animation">
-              <h3 class="roles__heading roles__heading--primary">Animation</h3>
-            </div>
-            <div class="roles__body">
-              <p>Designed and animated an illustration showing the process that follows after
-                sending a request for offers successfully.</p>
-            </div>
-          </div>
-          <div class="roles__container">
-            <div class="roles__heading">
-              <img src="img/icons/icon-graphics.svg" alt="Icon for Graphics">
-              <h3 class="roles__heading roles__heading--primary">Graphics</h3>
-            </div>
-            <div class="roles__body">
-              <p>Designed illustrations and icons for the website, advertisement campaigns,
-                presentations, and other documents.</p>
-            </div>
-          </div>
-          <div class="divider divider__horizontal"></div>
-          <div class="roles__container">
-            <div class="roles__heading">
-              <img src="img/icons/icon-brand.svg" alt="Icon for Branding">
-              <h3 class="roles__heading roles__heading--primary">Branding</h3>
-            </div>
-            <div class="roles__body">
-              <p>The logo and a primary color already established when I joined Vervendo. My role
-                was to research and decide on additional colors; create logo variations and a tagline;
-                develop a type
-                system; write content for the website and ads.</p>
-            </div>
-          </div>
-          <div class="roles__container">
-            <div class="roles__heading">
-              <img src="img/icons/icon-ad.svg" alt="Icon for Ad Campaigns">
-              <h3 class="roles__heading roles__heading--primary">Ad Campaigns</h3>
-            </div>
-            <div class="roles__body">
-              <p>Created illustrations and animations, edited sound effects and music, wrote a
-                voiceover script, and decided on a direction and target audience for social media
-                campaigns.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider divider__vertical">
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-    </div>
-
-    <!-- Color Palette -->
-    <section class="container">
-      <h2 class="section__heading">Color Palette</h2>
-      <div class="palette__swatches">
-        <div class="palette__swatches-item palette__swatches-item--big palette--vervendo-white"></div>
-        <div class="palette__swatches-item palette__swatches-item--big palette--vervendo-blue"></div>
-        <div class="palette__swatches-item palette__swatches-item--big palette--vervendo-pink"></div>
-        <div class="palette__swatches-item palette__swatches-item--big palette--vervendo-yellow"></div>
-        <div class="palette__swatches-item palette__swatches-item--big palette--vervendo-gold"></div>
-      </div>
-      <div class="palette__summary">
-        <div class="palette__summary-description">
-          <p class="palette__description">When I started at Vervendo the primary blue color was already part
-            of the
-            brand.</p>
-          <p class="palette__description">We wanted to enrich the palette to match the atmosphere and energy
-            of
-            vacations by
-            making a transition towards a split complimentary combination.</p>
-          <p class="palette__description">There was an addition of a vibrant pink and yellow to our palette.
-          </p>
-        </div>
-        <div class="palette__summary-swatches">
-          <div class="palette__swatches-item palette__swatches-item--small palette--vervendo-white"></div>
-          <span>+</span>
-          <div class="palette__swatches-item palette__swatches-item--small palette--vervendo-blue"></div>
-          <span>+</span>
-          <div class="palette__swatches-item palette__swatches-item--small palette--vervendo-pink"></div>
-          <span>+</span>
-          <div class="palette__swatches-item palette__swatches-item--small palette--vervendo-yellow"></div>
-          <span>+</span>
-          <div class="palette__swatches-item palette__swatches-item--small palette--vervendo-gold"></div>
-        </div>
-        <div class="palette__summary-distribution">
-          <h4 class="palette__distribution-heading">Color Distribution</h4>
-          <div class="palette__distribution-bars palette__distribution-bars--vervendo">
-            <div class="palette--vervendo-white"></div>
-            <div class="palette--vervendo-blue"></div>
-            <div class="palette--vervendo-pink"></div>
-            <div class="palette--vervendo-yellow"></div>
-            <div class="palette--vervendo-gold"></div>
-          </div>
-        </div>
-      </div>
-      <div class="palette__values">
-        <div class="palette__values-grid palette__values-grid--vervendo">
-          <div class="palette__values-line palette--vervendo-white"></div>
-          <div class="palette__values-codes">
-            <span>HEX</span><span>FFFFFF</span>
-            <span>RGB</span><span>255 255 255</span>
-            <span>HSL</span><span>0 0 100</span>
-          </div>
-          <div class="flex flex-col gap-02">
-            <h6 class="palette__values-heading">Primary Color</h6>
-            <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
-          </div>
-        </div>
-        <div class="palette__values-grid palette__values-grid--vervendo">
-          <div class="palette__values-line palette--vervendo-blue"></div>
-          <div class="palette__values-codes">
-            <span>HEX</span><span>2C6DA9</span>
-            <span>RGB</span><span>49 109 169</span>
-            <span>HSL</span><span>209 59 42</span>
-          </div>
-          <div class="flex flex-col gap-02">
-            <h6 class="palette__values-heading">Primary Color</h6>
-            <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
-          </div>
-        </div>
-        <div class="palette__values-grid palette__values-grid--vervendo">
-          <div class="palette__values-line palette--vervendo-pink"></div>
-          <div class="palette__values-codes">
-            <span>HEX</span><span>FF577F</span>
-            <span>RGB</span><span>255 87 127</span>
-            <span>HSL</span><span>346 100 67</span>
-          </div>
-          <div class="flex flex-col gap-02">
-            <h6 class="palette__values-heading">Secondary Color</h6>
-            <p class="palette__values-body">Used for buttons, unique offers, host notes, and notifications.
-            </p>
-          </div>
-        </div>
-        <div class="palette__values-grid palette__values-grid--vervendo">
-          <div class="palette__values-line palette--vervendo-yellow"></div>
-          <div class="palette__values-codes">
-            <span>HEX</span><span>FFCA41</span>
-            <span>RGB</span><span>255 202 65</span>
-            <span>HSL</span><span>43 100 63</span>
-          </div>
-          <div class="flex flex-col gap-02">
-            <h6 class="palette__values-heading">Tertiary Color</h6>
-            <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
-          </div>
-        </div>
-        <div class="palette__values-grid palette__values-grid--vervendo">
-          <div class="palette__values-line palette--vervendo-gold"></div>
-          <div class="palette__values-codes">
-            <span>HEX</span><span>C98F1D</span>
-            <span>RGB</span><span>201 143 29</span>
-            <span>HSL</span><span>40 75 45</span>
-          </div>
-          <div class="flex flex-col gap-02">
-            <h6 class="palette__values-heading">Tertiary Color</h6>
-            <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
-          </div>
-        </div>
-      </div>
-      <div class="palette__site-mockup">
-        <img class="mockup__mobile-offers" src="/img/mockup-offers.svg" alt="Mobile Mockup for Exclusive Offers">
-      </div>
-    </section>
-
-    <div class="divider divider__vertical">
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-    </div>
-
-    <!-- Typography -->
-    <section class="container">
-      <h2 class="section__heading">Typography</h2>
-      <div class="type">
-        <div class="type__container">
-          <h4 class="type__heading">Primary Font</h4>
-          <div class="type__container--name">
-            <h5 class="type__name type__name--manrope">Manrope</h5>
-            <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
-            <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
-            <span class="type__chars">1234567890</span>
-          </div>
-          <ul class="type__list">
-            <li class="type__list-item">Captions</li>
-            <li class="type__list-item">Footnotes</li>
-            <li class="type__list-item">Paragraphs</li>
-            <li class="type__list-item">Secondary Buttons</li>
-            <li class="type__list-item">Headings</li>
-            <li class="type__list-item">Primary Buttons</li>
-            <li class="type__list-item">Popup Links</li>
-          </ul>
-          <div class="type__container--body">
-            <p class="type__body">As part of the brand refresh, we changed our font from Roboto to Manrope.
-            </p>
-            <p class="type__body">Manrope provided the flexibility of both latin and greek characters, which
-              was a
-              helpful asset for a greek company.</p>
-            <p class="type__body">As a wider and cleaner font, it served our goal of creating a smooth and
-              engaging
-              environment for our users.</p>
-          </div>
-        </div>
-        <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
-        <div class="type__container">
-          <h4 class="type__heading">Secondary Font</h4>
-          <div class="type__container--name">
-            <h5 class="type__name type__name--caveat">Caveat</h5>
-            <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
-            <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
-            <span class="type__chars">1234567890</span>
-          </div>
-          <ul class="type__list">
-            <li class="type__list-item">Subheadings</li>
-            <li class="type__list-item">Quotes</li>
-            <li class="type__list-item">Page Titles</li>
-          </ul>
-          <div class="type__container--body">
-            <p class="type__body">To add some warmth, quirkiness, and excitement to our type, we included a
-              complimentary font with a handwritten/cursive style, named Caveat.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider divider__vertical">
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-      <div class="divider__vertical--dot"></div>
-    </div>
-
-    <!-- How it Works -->
-    <section class="container">
-      <h2 class="section__heading">How Vervendo Works</h2>
-      <p class="content__body">
-        Through a quick form the traveller can personalize their vacations. Their request is filtered and sent
-        to
-        all matching hosts.
+    <div id="contact" class="container project__contact">
+      <h2 class="project__contact-heading">Let's work together</h2>
+      <p class="project__contact-body">
+        If you like what you see, let's chat! I'm available for freelance work
+        and full-time opportunities.
       </p>
-      <img src="img/project/vervendo/mockup-send-request.svg"
-        alt="Illustration showing the process of sending a request for offers">
-      <p class="content__body">
-        Hosts respond to travelers' requests by creating unique offers that include price discounts, services,
-        experiences, and a note with any additional details.
-      </p>
-      <img src="img/project/vervendo/mockup-send-request.svg"
-        alt="Illustration showing the process of sending a request for offers">
-      <p class="content__body">
-        The travellers get notified with every unique offer received and can compare them easily through their
-        dashboard before deciding which one to choose.
-      </p>
-    </section>
-
-    <!-- Navigation -->
-    <div class="project__links">
-      <a href="index.html" class="button button--transparent">Return to Homepage</a>
-      <a href="#" class="button button--yellow button--external button--external-blue">View Demo</a>
+      <a class="button button--yellow" href="mailto:nicholaspanayotakos@gmail.com"><img
+          class="project__contact-icon" src="img/icons/icon-email-blue.svg" alt="Email Icon" />
+        Email Me</a>
     </div>
-
   </main>
 
   <!-- GreenSock CDNs -->

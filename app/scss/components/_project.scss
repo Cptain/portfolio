@@ -19,7 +19,8 @@
     }
 
     &__logo {
-        width: clamp(14rem, 30vw, 40vw);
+        width: clamp(20rem, 30vw, 40vw);
+        height: clamp(14rem, 18vw, 25vw);
     }
 
     &__overview {
@@ -136,7 +137,7 @@
         font-size: clamp(0.9rem, 2.5vw, 1rem);
         font-weight: 300;
         line-height: 1.5;
-        text-wrap: pretty;
+        text-wrap: balance;
     }
 
     &__primary {
@@ -197,6 +198,18 @@
             aspect-ratio: 16 / 10;
             height: auto;
             object-fit: cover;
+
+            @include breakpoint-down('sm') {
+                aspect-ratio: 4 / 3;
+            }
+        }
+    }
+
+    &__video-container--wide &__video-media video {
+        aspect-ratio: 16 / 9;
+
+        @include breakpoint-down('sm') {
+            aspect-ratio: 4 / 3;
         }
     }
 
@@ -262,6 +275,20 @@
             }
         }
 
+        &__image-open {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: zoom-in;
+
+            &:focus-visible {
+                outline: 3px solid var(--yellow-400);
+                outline-offset: -3px;
+            }
+        }
+
         &__tabs {
             height: 57px;
             display: flex;
@@ -269,6 +296,22 @@
             align-items: center;
             background: var(--blue-900);
             padding: 0.5rem 0.5rem 0;
+        }
+
+        &__tab-label--mobile {
+            display: none;
+        }
+
+        &__tabs--digital-shovel {
+            @include breakpoint-down(sm) {
+                .browser__tab-label--desktop {
+                    display: none;
+                }
+
+                .browser__tab-label--mobile {
+                    display: inline;
+                }
+            }
         }
 
         &__tab {

@@ -17,12 +17,28 @@
 
 .icons__grid {
     display: grid;
+    grid-template-columns: repeat(5, 1fr);
     gap: 1rem;
 
     img {
         display: block;
-        width: 100%;
         height: auto;
+    }
+
+    &--equal-play {
+        grid-template-columns: repeat(5, 1fr);
+
+        @include breakpoint-down(md) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @include breakpoint-down(sm) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @include breakpoint-down(xsm) {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
     &--line {

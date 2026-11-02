@@ -12,11 +12,12 @@
     background-color: var(--blue-100);
 
     &__container {
-        display: flex;
-        gap: 2rem;
+        display: grid;
+        grid-template-columns: 90px 1fr 150px 1fr;
+        gap: 1rem;
 
         @include breakpoint-down(lg) {
-            flex-direction: column;
+            grid-template-columns: 1fr;
             gap: 1.5rem;
         }
 
@@ -43,6 +44,7 @@
         font-weight: 600;
         color: var(--blue-400);
         margin-left: -1px;
+        line-height: 1.2;
 
         &--manrope {
             font-family: 'Manrope', sans-serif;
@@ -80,9 +82,14 @@
 
     &__list {
         display: flex;
+        flex-direction: column;
         flex-wrap: wrap;
         gap: 0.5rem;
         height: fit-content;
+
+        @include breakpoint-down(lg) {
+            flex-direction: row;
+        }
 
         &-item {
             height: fit-content;

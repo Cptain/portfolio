@@ -28,6 +28,7 @@
     <script defer src="dist/js/script.min.js"></script>
     <script defer src="dist/js/tabs.min.js"></script>
     <script defer src="dist/js/videos.min.js"></script>
+    <script defer src="dist/js/image-lightbox.min.js"></script>
 </head>
 
 <body>
@@ -198,7 +199,7 @@
             <div id="colours" class="container">
                 <h2 class="section__heading">Colours</h2>
                 <div class="palette__summary">
-                    <div class="flex gap-2">
+                    <div class="flex gap-2 palette__summary-overview">
                         <div class="palette__summary-description">
                             <p class="palette__description">
                                 The goal was to create a bold, trustworthy identity that
@@ -234,19 +235,19 @@
                         </div>
                     </div>
                     <div class="palette__summary-values">
-                        <div class="palette__values-grid">
+                        <div class="palette__values-item">
                             <h6 class="palette__values-heading">Pure White</h6>
                             <p class="palette__values-body">
                                 Used for backgrounds, text, and general layout.
                             </p>
                         </div>
-                        <div class="palette__values-grid">
+                        <div class="palette__values-item">
                             <h6 class="palette__values-heading">Digital Blue</h6>
                             <p class="palette__values-body">
                                 Used for calls-to-action, highlights, and notifications.
                             </p>
                         </div>
-                        <div class="palette__values-grid">
+                        <div class="palette__values-item">
                             <h6 class="palette__values-heading">Blue Gray</h6>
                             <p class="palette__values-body">
                                 Used for paragraph text, borders, and subtle backgrounds.
@@ -404,7 +405,7 @@
                     <div class="ui-ux__video-container">
                         <div class="browser">
                             <div class="browser__ui">
-                                <div class="browser__tabs">
+                                <div class="browser__tabs browser__tabs--digital-shovel">
                                     <button type="button" class="browser__tab browser__tab--active">
                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
@@ -412,8 +413,11 @@
                                                 d="M10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0ZM8.53027 5.95605C7.86423 5.53977 7 6.01925 7 6.80469V13.1963C7.00035 13.9814 7.86436 14.4601 8.53027 14.0439L13.6436 10.8477C14.2697 10.4559 14.2698 9.54405 13.6436 9.15234L8.53027 5.95605Z"
                                                 fill="white" />
                                         </svg>
-                                        Final Design
-                                        <span class="text--subtle">(video)</span></button>
+                                        <span class="browser__tab-label--desktop">Final Design
+                                            <span class="text--subtle">(video)</span>
+                                        </span>
+                                        <span class="browser__tab-label--mobile">Final</span>
+                                    </button>
                                     <button type="button" class="browser__tab">
                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
@@ -421,8 +425,11 @@
                                                 d="M10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0ZM8.53027 5.95605C7.86423 5.53977 7 6.01925 7 6.80469V13.1963C7.00035 13.9814 7.86436 14.4601 8.53027 14.0439L13.6436 10.8477C14.2697 10.4559 14.2698 9.54405 13.6436 9.15234L8.53027 5.95605Z"
                                                 fill="white" />
                                         </svg>
-                                        Initial Draft
-                                        <span class="text--subtle">(video)</span></button>
+                                        <span class="browser__tab-label--desktop">Initial Draft
+                                            <span class="text--subtle">(video)</span>
+                                        </span>
+                                        <span class="browser__tab-label--mobile">Initial</span>
+                                    </button>
                                     <button type="button" class="browser__tab">
                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
@@ -433,8 +440,11 @@
                                                 d="M18.2041 0.0107422C19.2128 0.113005 20 0.96435 20 2V18L19.9893 18.2041C19.8938 19.1457 19.1457 19.8938 18.2041 19.9893L18 20H2C0.96435 20 0.113005 19.2128 0.0107422 18.2041L0 18V2C2.57706e-07 0.895431 0.895431 1.61064e-08 2 0H18L18.2041 0.0107422ZM2 17.7842L5.79785 13.1699C5.98367 12.9441 6.32254 12.925 6.53223 13.1289L8.71387 15.25L13.4912 9.44531C13.6845 9.2104 14.0408 9.20126 14.2461 9.42578L18 13.5312V2H2V17.7842Z"
                                                 fill="white" />
                                         </svg>
-                                        Old Website
-                                        <span class="text--subtle">(screenshot)</span></button>
+                                        <span class="browser__tab-label--desktop">Old Website
+                                            <span class="text--subtle">(screenshot)</span>
+                                        </span>
+                                        <span class="browser__tab-label--mobile">Old</span>
+                                    </button>
                                 </div>
                                 <div class="browser__url-container">
                                     <div class="browser__url">
@@ -462,8 +472,12 @@
                                 <source src="/videos/digital-shovel/media/ds-homepage-draft.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
                             </video>
-                            <div class="browser__img-container"><img src="img/project/digital-shovel/old-homepage.png"
-                                    alt="Old Digital Shovel Homepage" style="display: none;">
+                            <div class="browser__img-container">
+                                <button type="button" class="browser__image-open" data-lightbox-trigger
+                                    aria-label="Open the old Digital Shovel homepage screenshot in a lightbox">
+                                    <img src="img/project/digital-shovel/old-homepage.png"
+                                        alt="Old Digital Shovel Homepage" style="display: none;">
+                                </button>
                             </div>
                         </div>
                         <div class="caption__container">
