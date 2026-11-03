@@ -2,330 +2,572 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon.png">
 
-  <title>Portfolio of Nicholas Panayotakos | Captain Design</title>
+    <title>Portfolio of Nicholas Panayotakos | Captain Design</title>
 
-  <link rel="stylesheet" href="dist/css/style.min.css">
+    <link rel="stylesheet" href="dist/css/style.min.css">
+    <link rel="stylesheet" href="dist/css/vervendo-patterns.css">
 
-  <!-- Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Caveat:wght@400..700&display=swap"
-    rel="stylesheet">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Caveat:wght@400..700&display=swap"
+        rel="stylesheet">
 
-  <!-- Geist Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
+    <!-- Geist Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
 
-  <script defer src="dist/js/script.min.js"></script>
-  <script defer src="dist/js/tabs.min.js"></script>
+    <script defer src="dist/js/script.min.js"></script>
+    <script defer src="dist/js/tabs.min.js"></script>
+    <script defer src="dist/js/videos.min.js"></script>
+    <script defer src="dist/js/slideshow.min.js"></script>
 </head>
 
 <body>
-  <canvas id="canvas"></canvas>
+    <canvas id="canvas"></canvas>
 
-  <nav class="navbar">
-    <a class="navbar__back" href="index.html">
-      <img class="navbar__icon" src="img/icons/icon-arrow-short-left.svg" alt="Back Icon" />
-      <span class="navbar__back-text">Back</span>
-    </a>
+    <nav class="navbar">
+        <a class="navbar__back" href="index.html">
+            <img class="navbar__icon" src="img/icons/icon-arrow-short-left.svg" alt="Back Icon" />
+            <span class="navbar__back-text">Back</span>
+        </a>
 
-    <div class="navbar__toggle-buttons">
-      <span class="navbar__toggle-indicator" aria-hidden="true"></span>
-      <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
-        aria-controls="panel-overview" aria-selected="true">
-        Info
-      </button>
-      <button type="button" class="navbar__toggle-item" role="tab" id="tab-designs" aria-controls="panel-designs"
-        aria-selected="false" tabindex="-1">
-        Work
-      </button>
-    </div>
-
-    <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
-      <div class="subnav-stack">
-        <ul class="subnav subnav--show">
-          <li><a href="#roles" class="subnav__item">Roles</a></li>
-          <li><a href="#colours" class="subnav__item">Colours</a></li>
-          <li><a href="#typography" class="subnav__item">Typography</a></li>
-          <li><a href="#contact" class="subnav__item">Contact</a></li>
-        </ul>
-        <ul class="subnav subnav--hidden">
-          <li><a href="#how-it-works" class="subnav__item">How It Works</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <main class="project">
-
-    <img class="project__logo" src="img/project/vervendo/logo_vervendo_combination_tagline_vertical_light-blue.svg" alt="Vervendo Logo">
-
-    <section class="project__overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
-      <!-- Roles -->
-      <div id="roles" class="container">
-        <h2 class="section__heading">My Roles</h2>
-        <div class="roles">
-          <div class="roles__primary grid grid--2-col gap-2">
-            <div class="roles__container">
-              <div class="roles__heading">
-                <img src="img/icons/icon-ui.svg" alt="Icon for UI/UX">
-                <h3 class="roles__heading roles__heading--primary">UI/UX</h3>
-              </div>
-              <div class="roles__body">
-                <p>Responsible for designing an intuitive and smooth UI/UX for all devices. Designed
-                  an independent experience for the mobile version of the website, a new desktop
-                  version,
-                  added
-                  responsiveness for tablet and mobile.</p>
-              </div>
-            </div>
-            <div class="roles__container">
-              <div class="roles__heading">
-                <img src="img/icons/icon-brackets.svg" alt="Icon for Coding">
-                <h3 class="roles__heading roles__heading--primary">Front-end</h3>
-              </div>
-              <div class="roles__body">
-                <p>Wrote maintainable and modern code to build UI components, animations and display
-                  back-end data dynamically.</p>
-              </div>
-            </div>
-          </div>
-          <div class="roles__secondary">
-            <div class="grid grid--2-col gap-2">
-              <div class="roles__container">
-                <div class="roles__heading">
-                  <img src="img/icons/icon-animation.svg" alt="Icon for Animation">
-                  <h3 class="roles__heading roles__heading--primary">Animation</h3>
-                </div>
-                <div class="roles__body">
-                  <p>Designed and animated an illustration showing the process that follows after
-                    sending a request for offers successfully.</p>
-                </div>
-              </div>
-              <div class="roles__container">
-                <div class="roles__heading">
-                  <img src="img/icons/icon-graphics.svg" alt="Icon for Graphics">
-                  <h3 class="roles__heading roles__heading--primary">Graphics</h3>
-                </div>
-                <div class="roles__body">
-                  <p>Designed illustrations and icons for the website, advertisement campaigns,
-                    presentations, and other documents.</p>
-                </div>
-              </div>
-            </div>
-            <div class="grid grid--2-col gap-2">
-              <div class="roles__container">
-                <div class="roles__heading">
-                  <img src="img/icons/icon-brand.svg" alt="Icon for Branding">
-                  <h3 class="roles__heading roles__heading--primary">Branding</h3>
-                </div>
-                <div class="roles__body">
-                  <p>The logo and a primary color already established when I joined Vervendo. My
-                    role
-                    was to research and decide on additional colors; create logo variations and a
-                    tagline;
-                    develop a type
-                    system; write content for the website and ads.</p>
-                </div>
-              </div>
-              <div class="roles__container">
-                <div class="roles__heading">
-                  <img src="img/icons/icon-ad.svg" alt="Icon for Ad Campaigns">
-                  <h3 class="roles__heading roles__heading--primary">Ad Campaigns</h3>
-                </div>
-                <div class="roles__body">
-                  <p>Created illustrations and animations, edited sound effects and music, wrote a
-                    voiceover script, and decided on a direction and target audience for social
-                    media
-                    campaigns.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="navbar__toggle-buttons">
+            <span class="navbar__toggle-indicator" aria-hidden="true"></span>
+            <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
+                aria-controls="panel-overview" aria-selected="true">
+                Info
+            </button>
+            <button type="button" class="navbar__toggle-item" role="tab" id="tab-designs" aria-controls="panel-designs"
+                aria-selected="false" tabindex="-1">
+                Work
+            </button>
         </div>
-      </div>
 
-      <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
-
-      <!-- Colours -->
-      <div id="colours" class="container">
-        <h2 class="section__heading">Color Palette</h2>
-        <div class="palette__summary">
-          <div class="flex gap-2 palette__summary-overview">
-            <div class="palette__summary-description">
-              <p class="palette__description">When I started at Vervendo the primary blue color was
-                already part
-                of the
-                brand.</p>
-              <p class="palette__description">We wanted to enrich the palette to match the atmosphere and
-                energy
-                of
-                vacations by
-                making a transition towards a split complimentary combination.</p>
-              <p class="palette__description">There was an addition of a vibrant pink and yellow to our
-                palette.
-              </p>
+        <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
+            <div class="subnav-stack">
+                <ul class="subnav subnav--show">
+                    <li><a href="#roles" class="subnav__item">Roles</a></li>
+                    <li><a href="#colours" class="subnav__item">Colours</a></li>
+                    <li><a href="#typography" class="subnav__item">Typography</a></li>
+                    <li><a href="#patterns" class="subnav__item">Patterns</a></li>
+                    <li><a href="#contact" class="subnav__item">Contact</a></li>
+                </ul>
+                <ul class="subnav subnav--hidden">
+                    <li><a href="#ui-ux" class="subnav__item">UI/UX</a></li>
+                    <li><a href="#ad-spot" class="subnav__item">Ad Spot</a></li>
+                    <li><a href="#presentations" class="subnav__item">Presentations</a></li>
+                    <li><a href="#how-it-works" class="subnav__item">How It Works</a></li>
+                </ul>
             </div>
-            <div class="palette__summary-swatches">
-              <div class="palette__swatches-item palette--vervendo-white palette__swatches-item--stroke">
-              </div>
-              <div class="palette__swatches-item palette--vervendo-blue"></div>
-              <div class="palette__swatches-item palette--vervendo-pink"></div>
-              <div class="palette__swatches-item palette--vervendo-yellow"></div>
-              <div class="palette__swatches-item palette--vervendo-gold"></div>
-            </div>
-          </div>
-          <div class="palette__summary-distribution">
-            <h4 class="palette__distribution-heading">Color Distribution</h4>
-            <div class="palette__distribution-bars palette__distribution-bars--vervendo">
-              <div class="palette--vervendo-white palette__swatches-item--stroke"></div>
-              <div class="palette--vervendo-blue"></div>
-              <div class="palette--vervendo-pink"></div>
-              <div class="palette--vervendo-yellow"></div>
-              <div class="palette--vervendo-gold"></div>
-            </div>
-          </div>
-          <div class="palette__summary-values">
-            <div class="palette__values-item">
-              <h6 class="palette__values-heading">White</h6>
-              <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
-            </div>
-            <div class="palette__values-item">
-              <h6 class="palette__values-heading">Blue</h6>
-              <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
-            </div>
-            <div class="palette__values-item">
-              <h6 class="palette__values-heading">Pink</h6>
-              <p class="palette__values-body">Used for buttons, unique offers, host notes, and
-                notifications.
-              </p>
-            </div>
-            <div class="palette__values-item">
-              <h6 class="palette__values-heading">Yellow</h6>
-              <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
-            </div>
-            <div class="palette__values-item">
-              <h6 class="palette__values-heading">Gold</h6>
-              <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
-            </div>
-          </div>
         </div>
-      </div>
+    </nav>
 
-      <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+    <main class="project">
 
-      <!-- Typography -->
-      <div id="typography" class="container">
-        <h2 class="section__heading">Typography</h2>
-        <div class="type">
-          <div class="type__container">
-            <h4 class="type__heading">Primary Font</h4>
-            <div class="type__container--name">
-              <h5 class="type__name type__name--manrope">Manrope</h5>
-              <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
-              <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
-              <span class="type__chars">1234567890</span>
+        <img class="project__logo" src="img/project/vervendo/logo_vervendo_combination_tagline_vertical_light-blue.svg"
+            alt="Vervendo Logo">
+
+        <section class="project__overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+            <!-- Roles -->
+            <div id="roles" class="container">
+                <h2 class="section__heading">My Roles</h2>
+                <div class="roles">
+                    <div class="roles__primary grid grid--2-col gap-2">
+                        <div class="roles__container">
+                            <div class="roles__heading">
+                                <img src="img/icons/icon-ui.svg" alt="Icon for UI/UX">
+                                <h3 class="roles__heading roles__heading--primary">UI/UX</h3>
+                            </div>
+                            <div class="roles__body">
+                                <p>Responsible for designing an intuitive and smooth UI/UX for all devices. Designed
+                                    an independent experience for the mobile version of the website, a new desktop
+                                    version,
+                                    added
+                                    responsiveness for tablet and mobile.</p>
+                            </div>
+                        </div>
+                        <div class="roles__container">
+                            <div class="roles__heading">
+                                <img src="img/icons/icon-brackets.svg" alt="Icon for Coding">
+                                <h3 class="roles__heading roles__heading--primary">Front-end</h3>
+                            </div>
+                            <div class="roles__body">
+                                <p>Wrote maintainable and modern code to build UI components, animations and display
+                                    back-end data dynamically.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="roles__secondary">
+                        <div class="grid grid--2-col gap-2">
+                            <div class="roles__container">
+                                <div class="roles__heading">
+                                    <img src="img/icons/icon-animation.svg" alt="Icon for Animation">
+                                    <h3 class="roles__heading roles__heading--primary">Animation</h3>
+                                </div>
+                                <div class="roles__body">
+                                    <p>Designed and animated an illustration showing the process that follows after
+                                        sending a request for offers successfully.</p>
+                                </div>
+                            </div>
+                            <div class="roles__container">
+                                <div class="roles__heading">
+                                    <img src="img/icons/icon-graphics.svg" alt="Icon for Graphics">
+                                    <h3 class="roles__heading roles__heading--primary">Graphics</h3>
+                                </div>
+                                <div class="roles__body">
+                                    <p>Designed illustrations and icons for the website, advertisement campaigns,
+                                        presentations, and other documents.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid--2-col gap-2">
+                            <div class="roles__container">
+                                <div class="roles__heading">
+                                    <img src="img/icons/icon-brand.svg" alt="Icon for Branding">
+                                    <h3 class="roles__heading roles__heading--primary">Branding</h3>
+                                </div>
+                                <div class="roles__body">
+                                    <p>The logo and a primary color already established when I joined Vervendo. My
+                                        role
+                                        was to research and decide on additional colors; create logo variations and a
+                                        tagline;
+                                        develop a type
+                                        system; write content for the website and ads.</p>
+                                </div>
+                            </div>
+                            <div class="roles__container">
+                                <div class="roles__heading">
+                                    <img src="img/icons/icon-ad.svg" alt="Icon for Ad Campaigns">
+                                    <h3 class="roles__heading roles__heading--primary">Ad Campaigns</h3>
+                                </div>
+                                <div class="roles__body">
+                                    <p>Created illustrations and animations, edited sound effects and music, wrote a
+                                        voiceover script, and decided on a direction and target audience for social
+                                        media
+                                        campaigns.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <ul class="type__list">
-              <li class="type__list-item">Captions</li>
-              <li class="type__list-item">Footnotes</li>
-              <li class="type__list-item">Paragraphs</li>
-              <li class="type__list-item">Secondary Buttons</li>
-              <li class="type__list-item">Headings</li>
-              <li class="type__list-item">Primary Buttons</li>
-              <li class="type__list-item">Popup Links</li>
-            </ul>
-            <div class="type__container--body">
-              <p class="type__body">As part of the brand refresh, we changed our font from Roboto to
-                Manrope.
-              </p>
-              <p class="type__body">Manrope provided the flexibility of both latin and greek characters,
-                which
-                was a
-                helpful asset for a greek company.</p>
-              <p class="type__body">As a wider and cleaner font, it served our goal of creating a smooth
-                and
-                engaging
-                environment for our users.</p>
+
+            <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+            <!-- Colours -->
+            <div id="colours" class="container">
+                <h2 class="section__heading">Color Palette</h2>
+                <div class="palette__summary">
+                    <div class="flex gap-2 palette__summary-overview">
+                        <div class="palette__summary-description">
+                            <p class="palette__description">When I started at Vervendo the primary blue color was
+                                already part
+                                of the
+                                brand.</p>
+                            <p class="palette__description">We wanted to enrich the palette to match the atmosphere and
+                                energy
+                                of
+                                vacations by
+                                making a transition towards a split complimentary combination.</p>
+                            <p class="palette__description">There was an addition of a vibrant pink and yellow to our
+                                palette.
+                            </p>
+                        </div>
+                        <div class="palette__summary-swatches">
+                            <div class="palette__swatches-item palette--vervendo-white palette__swatches-item--stroke">
+                            </div>
+                            <div class="palette__swatches-item palette--vervendo-blue"></div>
+                            <div class="palette__swatches-item palette--vervendo-pink"></div>
+                            <div class="palette__swatches-item palette--vervendo-yellow"></div>
+                            <div class="palette__swatches-item palette--vervendo-gold"></div>
+                        </div>
+                    </div>
+                    <div class="palette__summary-distribution">
+                        <h4 class="palette__distribution-heading">Color Distribution</h4>
+                        <div class="palette__distribution-bars palette__distribution-bars--vervendo">
+                            <div class="palette--vervendo-white palette__swatches-item--stroke"></div>
+                            <div class="palette--vervendo-blue"></div>
+                            <div class="palette--vervendo-pink"></div>
+                            <div class="palette--vervendo-yellow"></div>
+                            <div class="palette--vervendo-gold"></div>
+                        </div>
+                    </div>
+                    <div class="palette__summary-values">
+                        <div class="palette__values-item">
+                            <h6 class="palette__values-heading">White</h6>
+                            <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
+                        </div>
+                        <div class="palette__values-item">
+                            <h6 class="palette__values-heading">Blue</h6>
+                            <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
+                        </div>
+                        <div class="palette__values-item">
+                            <h6 class="palette__values-heading">Pink</h6>
+                            <p class="palette__values-body">Used for buttons, unique offers, host notes, and
+                                notifications.
+                            </p>
+                        </div>
+                        <div class="palette__values-item">
+                            <h6 class="palette__values-heading">Yellow</h6>
+                            <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
+                        </div>
+                        <div class="palette__values-item">
+                            <h6 class="palette__values-heading">Gold</h6>
+                            <p class="palette__values-body">Used for added emphasis such as heading underlines.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-          <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
-          <div class="type__container">
-            <h4 class="type__heading">Display Font</h4>
-            <div class="type__container--name">
-              <h5 class="type__name type__name--caveat">Caveat</h5>
-              <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
-              <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
-              <span class="type__chars">1234567890</span>
+
+            <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+            <!-- Typography -->
+            <div id="typography" class="container">
+                <h2 class="section__heading">Typography</h2>
+                <div class="type">
+                    <div class="type__container">
+                        <h4 class="type__heading">Primary Font</h4>
+                        <div class="type__container--name">
+                            <h5 class="type__name type__name--manrope">Manrope</h5>
+                            <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+                            <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
+                            <span class="type__chars">1234567890</span>
+                        </div>
+                        <ul class="type__list">
+                            <li class="type__list-item">Captions</li>
+                            <li class="type__list-item">Footnotes</li>
+                            <li class="type__list-item">Paragraphs</li>
+                            <li class="type__list-item">Secondary Buttons</li>
+                            <li class="type__list-item">Headings</li>
+                            <li class="type__list-item">Primary Buttons</li>
+                            <li class="type__list-item">Popup Links</li>
+                        </ul>
+                        <div class="type__container--body">
+                            <p class="type__body">As part of the brand refresh, we changed our font from Roboto to
+                                Manrope.
+                            </p>
+                            <p class="type__body">Manrope provided the flexibility of both latin and greek characters,
+                                which
+                                was a
+                                helpful asset for a greek company.</p>
+                            <p class="type__body">As a wider and cleaner font, it served our goal of creating a smooth
+                                and
+                                engaging
+                                environment for our users.</p>
+                        </div>
+                    </div>
+                    <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
+                    <div class="type__container">
+                        <h4 class="type__heading">Display Font</h4>
+                        <div class="type__container--name">
+                            <h5 class="type__name type__name--caveat">Caveat</h5>
+                            <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+                            <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
+                            <span class="type__chars">1234567890</span>
+                        </div>
+                        <ul class="type__list">
+                            <li class="type__list-item">Subheadings</li>
+                            <li class="type__list-item">Quotes</li>
+                            <li class="type__list-item">Page Titles</li>
+                        </ul>
+                        <div class="type__container--body">
+                            <p class="type__body">To add some warmth, quirkiness, and excitement to our type, we
+                                included a
+                                complimentary font with a handwritten/cursive style, named Caveat.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <ul class="type__list">
-              <li class="type__list-item">Subheadings</li>
-              <li class="type__list-item">Quotes</li>
-              <li class="type__list-item">Page Titles</li>
-            </ul>
-            <div class="type__container--body">
-              <p class="type__body">To add some warmth, quirkiness, and excitement to our type, we
-                included a
-                complimentary font with a handwritten/cursive style, named Caveat.</p>
+
+            <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+            <!-- Patterns -->
+            <div id="patterns" class="container">
+                <h2 class="section__heading">Patterns</h2>
+                <p class="content__body">Travel-inspired icons bring Vervendo’s holiday spirit to life.<br>
+                    A subtle repeat adds a fresh touch to the brand.</p>
+                <div class="vervendo-pattern">
+                    <img src="img/project/vervendo/patterns/vervendo-pattern.png"
+                        alt="Repeating blue travel icons on a transparent background">
+                </div>
             </div>
-          </div>
+        </section>
+
+        <section class="project__designs" role="tabpanel" id="panel-designs" aria-labelledby="tab-designs" hidden>
+            <section class="container" id="ui-ux">
+                <h2 class="section__heading">UI/UX</h2>
+                <p class="content__body">
+                    A responsive animation showing what happens after a traveller sends a request for offers.
+                </p>
+                <div class="vervendo-ui-animation" data-vervendo-animation role="img" aria-label="Vervendo request and offers animation">
+                    <div class="vervendo-ui-animation__panels" data-animation-panels></div>
+                </div>
+            </section>
+
+            <div class="container" id="ad-spot">
+                <h2 class="section__heading">Ad Spot</h2>
+                <div class="media">
+                    <div class="media__item">
+                        <div class="browser">
+                            <div class="browser__ui">
+                                <div class="browser__url-container">
+                                    <div class="browser__url">
+                                        <span>Vervendo | Animated Campaign</span>
+                                        <a target="_blank" rel="noopener" href="videos/vervendo/media/vervendo.mp4"
+                                            class="browser__url-button">Open video in new tab</a>
+                                    </div>
+                                    <div class="browser__buttons" aria-hidden="true">
+                                        <div class="browser__button-1"></div>
+                                        <div class="browser__button-2"></div>
+                                        <div class="browser__button-3"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload">
+                                <source src="videos/vervendo/media/vervendo.mp4" type="video/mp4" />
+                                Your browser doesn't support embedded videos.
+                            </video>
+                        </div>
+                        <div class="media__caption">
+                            <div class="caption">
+                                <span class="caption__title">Vervendo Promotional Video</span>
+                                <div class="caption__body-container">
+                                    <p class="caption__heading">
+                                        An invitation to visit Crete and plan a stay that <span
+                                            class="text--bold text--italic text--yellow">feels personal</span>, with
+                                        Vervendo.
+                                    </p>
+                                    <div class="caption__text-container">
+                                        <p class="caption__text">
+                                            The ad introduces Vervendo as a more personal, customizable way to plan a
+                                            trip. Travellers submit a request with what they are looking for, and
+                                            hoteliers respond with offers tailored to their needs.
+                                        </p>
+                                        <p class="caption__text">
+                                            I wrote the script and created all the illustrations, motion graphics,
+                                            sound effects, and music, and edited the audio. My wife provided the
+                                            voiceover.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="caption">
+                                <span class="caption__title">Technology Used</span>
+                                <ul class="tag__list">
+                                    <li data-tag="js" class="tag tag__skill">JavaScript</li>
+                                </ul>
+                            </div>
+                            <div class="caption">
+                                <span class="caption__title">Software Used</span>
+                                <ul class="tag__list">
+                                    <li data-tag="ai" class="tag tag__skill">Adobe Illustrator</li>
+                                    <li data-tag="ae" class="tag tag__skill">After Effects</li>
+                                    <li data-tag="pr" class="tag tag__skill">Premiere Pro</li>
+                                </ul>
+                            </div>
+                            <div class="caption">
+                                <span class="caption__title">Storyboard</span>
+                                <a class="button button--transparent button--small"
+                                    href="img/project/vervendo/vervendo_storyboard_jan21.pdf"
+                                    download="vervendo-storyboard.pdf">Download storyboard PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+            <!-- Presentations -->
+            <div id="presentations" class="container">
+                <h2 class="section__heading">Presentations</h2>
+                <div class="slideshow slideshow--overlap-nav" data-slideshow
+                    data-slideshow-label="Vervendo pitch deck slide"
+                    aria-roledescription="carousel" aria-label="Vervendo pitch deck slides">
+                    <div class="slideshow__stage">
+                        <button type="button" class="slideshow__nav slideshow__nav--prev" data-slideshow-prev
+                            aria-label="Previous slide">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button type="button" class="slideshow__nav slideshow__nav--next" data-slideshow-next
+                            aria-label="Next slide">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                        <div class="slideshow__viewport">
+                            <button type="button" class="slideshow__open" data-slideshow-open
+                                aria-label="Open slide in lightbox">
+                                <img class="slideshow__image" data-slideshow-image
+                                    src="img/project/vervendo/presentation/vervendo-pitch-deck.webp"
+                                    alt="Vervendo pitch deck slide 1">
+                            </button>
+                        </div>
+                    </div>
+                    <p class="slideshow__counter" aria-live="polite"><span data-slideshow-current>01</span> / <span
+                            data-slideshow-total>14</span>
+                        (<a class="slideshow__download"
+                            href="img/project/vervendo/vervendo_pitchdeck.pdf" download>Download PDF</a>)</p>
+                    <ul hidden data-slideshow-slides>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck2.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck3.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck4.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck5.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck6.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck7.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck8.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck9.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck10.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck11.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck12.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck13.webp</li>
+                        <li>img/project/vervendo/presentation/vervendo-pitch-deck14.webp</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+            <!-- How it Works -->
+            <div id="how-it-works" class="container">
+                <h2 class="section__heading">How Vervendo Works</h2>
+                <p class="content__body">
+                    Through a quick form the traveller can personalize their vacations. Their request is filtered and
+                    sent
+                    to
+                    all matching hosts.
+                </p>
+                <img src="img/project/vervendo/mockup-send-request.svg"
+                    alt="Illustration showing the process of sending a request for offers">
+                <p class="content__body">
+                    Hosts respond to travelers' requests by creating unique offers that include price discounts,
+                    services,
+                    experiences, and a note with any additional details.
+                </p>
+                <img src="img/project/vervendo/mockup-send-request.svg"
+                    alt="Illustration showing the process of sending a request for offers">
+                <p class="content__body">
+                    The travellers get notified with every unique offer received and can compare them easily through
+                    their
+                    dashboard before deciding which one to choose.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <div id="contact" class="container project__contact">
+            <h2 class="project__contact-heading">Let's work together</h2>
+            <p class="project__contact-body">
+                If you like what you see, let's chat! I'm available for freelance work
+                and full-time opportunities.
+            </p>
+            <a class="button button--yellow" href="mailto:nicholaspanayotakos@gmail.com"><img
+                    class="project__contact-icon" src="img/icons/icon-email-blue.svg" alt="Email Icon" />
+                Email Me</a>
         </div>
-      </div>
-    </section>
+    </main>
 
-    <section class="project__designs" role="tabpanel" id="panel-designs" aria-labelledby="tab-designs" hidden>
-      <!-- How it Works -->
-      <div id="how-it-works" class="container">
-        <h2 class="section__heading">How Vervendo Works</h2>
-        <p class="content__body">
-          Through a quick form the traveller can personalize their vacations. Their request is filtered and
-          sent
-          to
-          all matching hosts.
-        </p>
-        <img src="img/project/vervendo/mockup-send-request.svg"
-          alt="Illustration showing the process of sending a request for offers">
-        <p class="content__body">
-          Hosts respond to travelers' requests by creating unique offers that include price discounts,
-          services,
-          experiences, and a note with any additional details.
-        </p>
-        <img src="img/project/vervendo/mockup-send-request.svg"
-          alt="Illustration showing the process of sending a request for offers">
-        <p class="content__body">
-          The travellers get notified with every unique offer received and can compare them easily through
-          their
-          dashboard before deciding which one to choose.
-        </p>
-      </div>
-    </section>
+    <!-- GreenSock CDNs -->
 
-    <!-- Contact -->
-    <div id="contact" class="container project__contact">
-      <h2 class="project__contact-heading">Let's work together</h2>
-      <p class="project__contact-body">
-        If you like what you see, let's chat! I'm available for freelance work
-        and full-time opportunities.
-      </p>
-      <a class="button button--yellow" href="mailto:nicholaspanayotakos@gmail.com"><img
-          class="project__contact-icon" src="img/icons/icon-email-blue.svg" alt="Email Icon" />
-        Email Me</a>
-    </div>
-  </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script>
+        (() => {
+            const animation = document.querySelector('[data-vervendo-animation]');
+            const panelHost = animation?.querySelector('[data-animation-panels]');
+            if (!animation || !panelHost || typeof gsap === 'undefined') return;
 
-  <!-- GreenSock CDNs -->
+            const panelFiles = [
+                'vervendo_success-panel.xml',
+                'vervendo_request-panel.xml',
+                'vervendo_wait-panel.xml',
+                'vervendo_offer-panel.xml',
+                'vervendo_browse-panel.xml'
+            ];
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+            const loadPanels = async () => {
+                const parser = new DOMParser();
+                const sources = await Promise.all(panelFiles.map(async file => {
+                    const response = await fetch(`img/project/vervendo/offer-animation/${file}`);
+                    if (!response.ok) throw new Error(`Could not load ${file}`);
+                    return parser.parseFromString(await response.text(), 'image/svg+xml');
+                }));
+
+                sources.forEach((source, index) => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'vervendo-ui-animation__panel';
+                    wrapper.append(document.importNode(source.documentElement, true));
+                    wrapper.setAttribute('aria-hidden', 'true');
+                    wrapper.dataset.panel = panelFiles[index].replace('vervendo_', '').replace('-panel.xml', '');
+                    panelHost.append(wrapper);
+                });
+
+                if (reducedMotion) return;
+
+                const timeline = gsap.timeline({ paused: true });
+                timeline.fromTo('#success_panel', { scale: 0 }, { scale: 1 });
+                timeline.fromTo('#success_illustration', { y: -350 }, { y: 0, opacity: 1, ease: 'elastic.out(1, 0.7)' });
+                timeline.fromTo('#success_screen, #success_circle, #success_checkmark', { opacity: 0 }, { opacity: 1, duration: 0.2 });
+                timeline.fromTo('#success_title, #success_desc', { opacity: 0, y: 100 }, { opacity: 1, y: 0, ease: 'elastic.out(1, 0.8)' });
+
+                timeline.fromTo('#request_panel', { scale: 0 }, { scale: 1 });
+                for (let step = 1; step <= 7; step++) {
+                    timeline.fromTo(`#request_${step}`, { opacity: 0 }, {
+                        opacity: 1,
+                        scale: 1.1,
+                        duration: 0.2,
+                        transformOrigin: '50% 50%',
+                        ease: 'power4.out',
+                        ...(step === 1 ? { delay: 0.5 } : {})
+                    });
+                }
+                timeline.fromTo('#request_title, #request_desc', { opacity: 0, y: 100 }, { opacity: 1, y: 0, ease: 'elastic.out(1, 0.8)' });
+
+                timeline.fromTo('#wait_panel', { scale: 0 }, { scale: 1 });
+                timeline.fromTo('.email', { x: -650 }, { x: 0, opacity: 1, ease: 'elastic.out(1, 0.7)' });
+                timeline.fromTo('.alert', { x: 650 }, { x: 0, opacity: 1, ease: 'elastic.out(1, 0.7)' });
+                timeline.fromTo('#wait_title, #wait_desc, #catalog_button', { opacity: 0, y: 100 }, { opacity: 1, y: 0, ease: 'elastic.out(1, 0.8)' });
+
+                timeline.fromTo('#offer_panel', { scale: 0 }, { scale: 1 });
+                timeline.fromTo('#offer_desk, #offer_hotelier', { x: -350 }, { x: 0, opacity: 1, ease: 'elastic.out(1, 0.7)' });
+                timeline.fromTo('#offer_lines, #offer_stars, #offer_rays, #offer_circles', { y: 50, opacity: 0 }, { y: 0, duration: 0.3, opacity: 1, ease: 'expo' });
+                timeline.fromTo('#offer_title, #offer_desc', { opacity: 0, y: 100 }, { opacity: 1, y: 0, ease: 'elastic.out(1, 0.8)' });
+
+                timeline.fromTo('#browse_panel', { scale: 0 }, { scale: 1 });
+                timeline.fromTo('#browse_phone', { y: -350 }, { y: 0, opacity: 1, ease: 'elastic.out(1, 0.7)' });
+                timeline.fromTo('#browse_panel .browse-cls-15', { y: 350, opacity: 0 }, { y: 0, opacity: 1, ease: 'elastic.out(1, 0.7)' });
+                timeline.fromTo('#browse_button, #browse_desc', { opacity: 0, y: 350 }, { y: 0, opacity: 1, ease: 'elastic.out(0.8, 0.5)' });
+
+                const workTab = document.getElementById('tab-designs');
+                const playWhenVisible = () => {
+                    if (workTab?.getAttribute('aria-selected') === 'true') timeline.play(0);
+                };
+                workTab?.addEventListener('click', playWhenVisible);
+                playWhenVisible();
+            };
+
+            loadPanels().catch(error => {
+                console.error('Vervendo animation could not be initialized:', error);
+                animation.classList.add('vervendo-ui-animation--unavailable');
+            });
+        })();
+    </script>
 </body>
 
 </html>

@@ -31,6 +31,12 @@
     }
 }
 
+[data-tag="svg"] {
+    &::before {
+        background-image: url(../../../img/icons/svg-logo.svg);
+    }
+}
+
 [data-tag="ng"] {
     &::before {
         background-image: url(../../../img/icons/icon-ng.svg);

@@ -90,6 +90,68 @@ html:has(.lightbox[open]) {
         }
     }
 
+    // Let the Vervendo deck use the full width, with half-overlapping arrows outside the clipped viewport
+    &--overlap-nav {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "viewport"
+            "counter";
+
+        .slideshow__stage {
+            position: relative;
+            grid-area: viewport;
+            width: 100%;
+            overflow: visible;
+        }
+
+        .slideshow__viewport {
+            position: relative;
+            z-index: 0;
+            width: 100%;
+        }
+
+        .slideshow__nav {
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+
+            &--prev {
+                left: 0;
+                transform: translate(-50%, -50%);
+            }
+
+            &--next {
+                right: 0;
+                transform: translate(50%, -50%);
+            }
+        }
+
+        // Keep clipping limited to the slide image, not its navigation controls
+        .slideshow__open {
+            position: relative;
+            z-index: 0;
+            overflow: hidden;
+            border-radius: 0.9rem;
+        }
+
+        @include breakpoint-down(sm) {
+            .slideshow__nav {
+                opacity: 0.85;
+
+                &--prev {
+                    left: 0.5rem;
+                    transform: translateY(-50%);
+                }
+
+                &--next {
+                    right: 0.5rem;
+                    transform: translateY(-50%);
+                }
+            }
+        }
+    }
+
     &__counter {
         grid-area: counter;
         justify-self: center;
@@ -110,6 +172,18 @@ html:has(.lightbox[open]) {
         &:hover {
             color: var(--blue-200);
         }
+    }
+}
+
+// [role="tabpanel"] uses content-visibility: auto, whose paint containment clips anything outside its box,
+// so give it room for the arrows that overhang the slideshow, offset by a matching negative margin
+.project__designs:has(.slideshow--overlap-nav) {
+    padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+
+    @include breakpoint-down(sm) {
+        padding-inline: 0;
+        margin-inline: 0;
     }
 }
 

@@ -115,6 +115,56 @@
     }
 }
 
+.vervendo-pattern {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-color: #245f98;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.vervendo-ui-animation {
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-color: var(--blue-900);
+
+    &__panels {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    &__panel {
+        flex: 1 1 0;
+        min-width: 0;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    @include breakpoint-down(lg) {
+        &__panels {
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        &__panel {
+            flex: 0 1 auto;
+            width: min(100%, 249px);
+        }
+    }
+}
+
 .roles {
     position: relative;
     display: flex;
@@ -177,22 +227,24 @@
     }
 }
 
-.ui-ux {
+.media {
     display: flex;
     flex-direction: column;
     gap: 6rem;
 
-    &__video-container {
+    &__item {
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        width: 100%;
     }
 
-    &__video-media {
+    &__content {
         position: relative;
         display: block;
+        z-index: 1;
 
-        video {
+        &--video video {
             display: block;
             width: 100%;
             aspect-ratio: 16 / 10;
@@ -205,7 +257,7 @@
         }
     }
 
-    &__video-container--wide &__video-media video {
+    &__item--wide &__content--video video {
         aspect-ratio: 16 / 9;
 
         @include breakpoint-down('sm') {
@@ -213,7 +265,41 @@
         }
     }
 
+    &__caption {
+        position: relative;
+        z-index: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: -3rem;
+        padding: 5rem 2rem 2rem;
+        border-radius: 0 0 2rem 2rem;
+        background-color: var(--blue-900);
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            width: 80px;
+            height: 120px;
+            background-image: url(/img/project/digital-shovel/ds_logo_symbol_coloured.svg);
+            background-repeat: no-repeat;
+            transform: rotate(-25deg) scale(6) translate(0, 50%);
+            transform-origin: 50% 50%;
+            opacity: .01;
+        }
+
+        @include breakpoint-down(md) {
+            gap: 1rem;
+        }
+    }
+
     .browser {
+        position: relative;
+        z-index: 1;
         background-color: var(--blue-800);
         border: 1px solid var(--blue-600);
         border-radius: 2rem;
@@ -431,38 +517,6 @@
         @include breakpoint-down(md) {
             grid-template-columns: 1fr;
             gap: 0.5rem;
-        }
-
-        &__container {
-            position: relative;
-            z-index: -1;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            margin-top: -3rem;
-            padding: 5rem 2rem 2rem 2rem;
-            background-color: var(--blue-900);
-            border-radius: 0 0 2rem 2rem;
-
-            &::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 80px;
-                height: 120px;
-                background-image: url(/img/project/digital-shovel/ds_logo_symbol_coloured.svg);
-                background-repeat: no-repeat;
-                transform: rotate(-25deg) scale(6) translate(0, 50%);
-                transform-origin: 50% 50%;
-                opacity: .01;
-                z-index: -1;
-            }
-
-            @include breakpoint-down(md) {
-                gap: 1rem;
-            }
         }
 
         &__body-container {

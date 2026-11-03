@@ -214,7 +214,9 @@ window.addEventListener('scroll', () => {
         const currentScrollY = window.scrollY;
         const isScrollingDown = currentScrollY > lastScrollY;
         
-        if (currentScrollY === 0) {
+        const atBottom = window.innerHeight + currentScrollY >= document.documentElement.scrollHeight - 2;
+
+        if (currentScrollY === 0 || atBottom) {
             toggleButtons.classList.remove('navbar__toggle-buttons--scrolled');
         } else if (isScrollingDown) {
             toggleButtons.classList.add('navbar__toggle-buttons--scrolled');

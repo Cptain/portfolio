@@ -1,0 +1,12 @@
+.vervendo-pattern {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: #245f98;
+}
+
+.vervendo-pattern img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

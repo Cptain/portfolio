@@ -23,14 +23,14 @@ document.querySelectorAll('video').forEach((video) => {
     observer.observe(video);
 });
 
-document.querySelectorAll('.ui-ux__video-container').forEach((container) => {
+document.querySelectorAll('.media__item').forEach((container) => {
     const videos = container.querySelectorAll('video');
     if (videos.length === 0) return;
 
     videos.forEach((video) => {
         // Wrap just the <video> so the overlay doesn't stretch over the caption span
         const media = document.createElement('div');
-        media.className = 'ui-ux__video-media';
+        media.className = 'media__content media__content--video';
         video.parentNode.insertBefore(media, video);
         media.appendChild(video);
 
