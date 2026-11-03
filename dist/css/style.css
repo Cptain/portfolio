@@ -277,6 +277,7 @@ p {
   justify-content: center;
   gap: 0.4375rem;
   padding: 1rem 2rem;
+  width: -moz-fit-content;
   width: fit-content;
   border-radius: 0.75rem;
   font-size: 0.875rem;
@@ -451,6 +452,7 @@ li {
   align-items: center;
   display: flex;
   gap: 1rem;
+  width: -moz-fit-content;
   width: fit-content;
   height: 45px;
   padding: 0 1.5rem;
@@ -597,6 +599,7 @@ li {
 }
 
 .tag {
+  height: -moz-fit-content;
   height: fit-content;
   border-radius: 100vh;
   font-size: 0.75rem;
@@ -670,6 +673,7 @@ li {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
+  width: -moz-fit-content;
   width: fit-content;
 }
 @media (max-width: 767px) {
@@ -706,6 +710,7 @@ li {
   justify-self: end;
   gap: 1rem;
   padding: 0.5rem 1rem;
+  width: -moz-fit-content;
   width: fit-content;
 }
 @media (max-width: 767px) {
@@ -731,6 +736,7 @@ li {
   justify-self: center;
   border: 0.0625rem solid color-mix(in srgb, var(--blue-100) 5%, transparent);
   border-radius: 100vh;
+  width: -moz-fit-content;
   width: fit-content;
   height: 100%;
   background-color: color-mix(in srgb, var(--blue-100) 5%, transparent);
@@ -1586,7 +1592,8 @@ li {
   width: 100%;
   aspect-ratio: 16/10;
   height: auto;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 @media (max-width: 585px) {
   .media__content--video video {
@@ -1722,6 +1729,7 @@ li {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  height: -moz-fit-content;
   height: fit-content;
   padding: 0.5rem 1rem;
   font-family: Geist, sans-serif;
@@ -2037,6 +2045,7 @@ li {
   flex-direction: column;
   flex-wrap: wrap;
   gap: 0.5rem;
+  height: -moz-fit-content;
   height: fit-content;
 }
 @media (max-width: 991px) {
@@ -2045,7 +2054,9 @@ li {
   }
 }
 .type__list-item {
+  height: -moz-fit-content;
   height: fit-content;
+  width: -moz-max-content;
   width: max-content;
   border-radius: 100vh;
   font-size: 0.75rem;
@@ -2225,7 +2236,8 @@ li {
   max-height: 7rem;
   width: auto;
   height: auto;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .animation-gifs__item--vertical .animation-gifs__artwork {
   min-height: 0;
@@ -2502,7 +2514,8 @@ html:has(.lightbox[open]) {
   max-width: 100%;
   max-height: 100%;
   border-radius: 1rem;
-  object-fit: contain;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .lightbox__nav--prev {
   grid-area: prev;
@@ -2549,6 +2562,4 @@ html:has(.lightbox[open]) {
   .lightbox__nav--next {
     right: 0.5rem;
   }
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
