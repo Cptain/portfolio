@@ -26,22 +26,31 @@ document.querySelectorAll('.media__item').forEach((container) => {
 
         const overlay = document.createElement('button');
         overlay.type = 'button';
-        overlay.className = 'play-overlay';
+        overlay.className = 'play-overlay visible';
         overlay.setAttribute('aria-label', 'Play video');
-        if (videoMotionPreference.matches) overlay.classList.add('visible');
         media.appendChild(overlay);
 
         video.muted = true;
         video.playsInline = true;
 
-        video.addEventListener('play', () => {
+        const playVideo = () => {
+            video.play().catch((error) => {
+                if (error.name === 'AbortError') return;
+                if (video.paused) overlay.classList.add('visible');
+                console.warn('Video playback could not start:', error);
+            });
+        };
+
+        video.addEventListener('playing', () => {
             // Delay poster disappearing by 0.5s to avoid abrupt flash
-            setTimeout(() => overlay.classList.remove('visible'), 500);
+            setTimeout(() => {
+                if (!video.paused) overlay.classList.remove('visible');
+            }, 500);
         });
         video.addEventListener('pause', () => overlay.classList.add('visible'));
         overlay.addEventListener('click', () => {
             loadVideoMetadata(video);
-            video.play().catch(() => { });
+            playVideo();
         });
 
         const observer = new IntersectionObserver(
@@ -49,7 +58,7 @@ document.querySelectorAll('.media__item').forEach((container) => {
                 if (entry.isIntersecting) loadVideoMetadata(video);
 
                 if (!videoMotionPreference.matches && entry.isIntersecting && entry.intersectionRatio >= 0.999) {
-                    video.play().catch(() => { });
+                    playVideo();
                 } else {
                     video.pause();
                 }
