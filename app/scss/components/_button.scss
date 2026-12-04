@@ -4,6 +4,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 44px;
     gap: 0.4375rem;
     padding: 1rem 2rem;
     width: fit-content;
@@ -12,6 +13,11 @@
     font-weight: 600;
     letter-spacing: 0.00625rem;
     transition: all 100ms ease-out;
+
+    &:focus-visible {
+        outline: 2px solid var(--yellow-400);
+        outline-offset: 3px;
+    }
 
     @include breakpoint-down(sm) {
         font-size: 0.875rem;
@@ -77,5 +83,16 @@
         &:hover {
             background-color: var(--blue-800);
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+
+    .button--blue:active,
+    .button--yellow:active {
+        transform: none;
     }
 }

@@ -1,14 +1,4 @@
-const tl = gsap.timeline();
-
-/* HERO TEXT ANIMATION  */
-
-tl.fromTo(
-    ".stagger",
-    { opacity: 0, y: 20 },
-    { opacity: 1, duration: .75, y: 0, ease: "power1.out", stagger: .7 }
-);
-
-/* STARRY BG ANIMATION  */
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const canvas = document.getElementById("canvas");
 const c = canvas.getContext("2d");
@@ -25,10 +15,6 @@ const setCanvasExtents = () => {
 
 setCanvasExtents();
 
-window.onresize = () => {
-    setCanvasExtents();
-};
-
 const makeStars = count => {
     const out = [];
     for (let i = 0; i < count; i++) {
@@ -42,7 +28,8 @@ const makeStars = count => {
     return out;
 };
 
-let stars = makeStars(10000);
+// Keep the starfield's character while limiting per-frame work on every page.
+let stars = makeStars(3000);
 let myGradient = c.createLinearGradient(0, 2000, 0, -600);
 myGradient.addColorStop(0, '#000508');
 myGradient.addColorStop(1, '#001428');
@@ -70,18 +57,7 @@ const moveStars = distance => {
     }
 };
 
-let prevTime;
-const init = time => {
-    prevTime = time;
-    requestAnimationFrame(tick);
-};
-
-const tick = time => {
-    let elapsed = time - prevTime;
-    prevTime = time;
-
-    moveStars(elapsed * 0.05);
-
+const drawStars = () => {
     clear();
 
     const cx = w / 2;
@@ -104,7 +80,50 @@ const tick = time => {
         putPixel(x, y, b);
     }
 
-    requestAnimationFrame(tick);
 };
 
-requestAnimationFrame(init);
+let prevTime;
+let lastDrawTime = 0;
+let animationFrame = null;
+
+const tick = time => {
+    animationFrame = null;
+    if (document.hidden || motionPreference.matches) return;
+    if (time - lastDrawTime < 1000 / 30) {
+        animationFrame = requestAnimationFrame(tick);
+        return;
+    }
+
+    const elapsed = prevTime === undefined ? 0 : time - prevTime;
+    prevTime = time;
+    lastDrawTime = time;
+    moveStars(elapsed * 0.05);
+    drawStars();
+    animationFrame = requestAnimationFrame(tick);
+};
+
+const updateMotion = () => {
+    if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    }
+
+    prevTime = undefined;
+    lastDrawTime = 0;
+    if (document.hidden) return;
+
+    if (motionPreference.matches) {
+        drawStars();
+        return;
+    }
+
+    animationFrame = requestAnimationFrame(tick);
+};
+
+window.addEventListener('resize', () => {
+    setCanvasExtents();
+    if (motionPreference.matches) drawStars();
+});
+document.addEventListener('visibilitychange', updateMotion);
+motionPreference.addEventListener('change', updateMotion);
+updateMotion();

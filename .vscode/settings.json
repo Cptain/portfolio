@@ -11,5 +11,14 @@
   "jsMinifyCompiler.outputDirectory": "dist/js/",
   "jsMinifyCompiler.preserveDirectoryStructure": false,
 
-  "minify4u.output.javascript": "dist/js"
+  "minify4u.output.javascript": "dist/js",
+
+  "liveSassCompile.settings.formats": [
+    {
+      "format": "compressed",
+      "extensionName": ".min.css",
+      "savePath": "/dist/css"
+    }
+  ],
+  "liveSassCompile.settings.generateMap": true
 }

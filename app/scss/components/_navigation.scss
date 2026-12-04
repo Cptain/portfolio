@@ -12,20 +12,31 @@
     content-visibility: auto;
     scroll-margin-top: var(--nav-h);
     padding-top: 1.5rem;
-    transition: transform 0.5s ease, opacity 0.8s ease;
-    transform: translateX(0);
-    opacity: 1;
-    visibility: visible;
 }
 
-// resting offsets used the moment a panel is unhidden (before it slides to 0)
-// or once it's finished sliding out (right before it's hidden again)
-.project__overview[hidden] {
-    transform: translateX(-100vw);
+.project__overview--entering {
+    animation: panel-enter-left 0.5s ease backwards;
 }
 
-.project__designs[hidden] {
-    transform: translateX(100vw);
+.project__designs--entering {
+    animation: panel-enter-right 0.5s ease backwards;
+}
+
+@keyframes panel-enter-left {
+    from { transform: translateX(-8rem); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes panel-enter-right {
+    from { transform: translateX(8rem); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project__overview--entering,
+    .project__designs--entering {
+        animation: none;
+    }
 }
 
 .navbar {
@@ -51,6 +62,7 @@
     &__back {
         display: flex;
         align-items: center;
+        min-height: 44px;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
         width: fit-content;
@@ -164,6 +176,11 @@
             @include breakpoint-down(xsm) {
                 font-size: 0.75rem;
             }
+
+            &:focus-visible {
+                outline: 2px solid var(--yellow-400);
+                outline-offset: 3px;
+            }
         }
 
         &-item--active {
@@ -212,5 +229,17 @@
         @include breakpoint-down(xsm) {
             font-size: 0.75rem;
         }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar__toggle-buttons,
+    .navbar__toggle-item,
+    .navbar__toggle-indicator {
+        transition: none;
+    }
+
+    .navbar__toggle-buttons--scrolled {
+        transform: none;
     }
 }

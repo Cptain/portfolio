@@ -1,9 +1,6 @@
 const tabs = document.querySelectorAll('.navbar__toggle-item[role="tab"]');
 const panels = document.querySelectorAll('[role="tabpanel"]');
 let designsLoaded = false;
-let panelToken = 0; // bumped on every switch so a fast second click abandons the in-flight one
-// tracked separately from the `hidden` attribute, since both panels are briefly
-// un-hidden at once while a switch is in progress
 let activePanel = document.querySelector('[role="tabpanel"]:not([hidden])') || panels[0];
 
 const subnavStack = document.querySelector('.subnav-stack');
@@ -82,83 +79,17 @@ function animateSubnavWidth(isOverview) {
     });
 }
 
-// double rAF so the browser actually paints the current state before the next
-// style change — a single rAF can still land before that paint, collapsing the transition
-function nextFrame(fn) {
-    requestAnimationFrame(() => requestAnimationFrame(fn));
-}
-
-function switchPanel(oldPanel, newPanel, enterFromLeft) {
+// Keep exactly one panel exposed to the accessibility tree at a time.
+function switchPanel(oldPanel, newPanel) {
     if (oldPanel === newPanel) return;
 
-    const token = ++panelToken; // any earlier in-flight switch checks this and bails out
-    const stale = () => token !== panelToken;
-
-    if (prefersReducedMotion) {
-        oldPanel.hidden = true;
-        newPanel.hidden = false;
-        return;
-    }
-
-    const exitOffset = enterFromLeft ? '8rem' : '-8rem'; // where the outgoing panel slides to
-    const enterOffset = enterFromLeft ? '-8rem' : '8rem'; // where the incoming panel starts from
-
-    // Clear any leftover styles from previous animations before starting a new one
-    oldPanel.style.transition = '';
-    oldPanel.style.transform = '';
-    oldPanel.style.opacity = '';
-
-    // Step 1: slide the outgoing panel out to the side and fade it out.
-    // The incoming panel stays fully hidden (display: none) until this finishes,
-    // so the two never occupy layout space at the same time.
-    oldPanel.style.transform = `translateX(${exitOffset})`;
-    oldPanel.style.opacity = '0';
-
-    oldPanel.addEventListener('transitionend', function onExit(e) {
-        if (e.target !== oldPanel || e.propertyName !== 'transform') return;
-        oldPanel.removeEventListener('transitionend', onExit);
-        
-        oldPanel.hidden = true;
-        oldPanel.style.transform = '';
-        oldPanel.style.opacity = '';
-        oldPanel.style.transition = '';
-        
-        if (stale()) {
-            // Animation was interrupted. Ensure the current activePanel is fully visible and clean.
-            activePanel.hidden = false;
-            activePanel.style.transform = '';
-            activePanel.style.opacity = '';
-            activePanel.style.transition = '';
-            return;
-        }
-
-        // Step 2: bring the incoming panel in, parked off-screen and invisible
-        newPanel.hidden = false;
-        newPanel.style.transition = 'none';
-        newPanel.style.transform = `translateX(${enterOffset})`;
-        newPanel.style.opacity = '0';
-        newPanel.offsetWidth; // force reflow so the starting position is registered before animating
-        newPanel.style.transition = '';
-
-        nextFrame(() => {
-            if (stale()) return;
-
-            // Step 3: slide the incoming panel into place and fade it in
-            newPanel.style.transform = 'translateX(0)';
-            newPanel.style.opacity = '1';
-
-            newPanel.addEventListener('transitionend', function onEnter(e2) {
-                if (e2.target !== newPanel || e2.propertyName !== 'transform') return;
-                newPanel.removeEventListener('transitionend', onEnter);
-                
-                newPanel.style.transition = '';
-                newPanel.style.transform = '';
-                newPanel.style.opacity = '';
-                
-                if (stale()) return;
-            });
-        });
-    });
+    oldPanel.classList.remove('project__overview--entering', 'project__designs--entering');
+    oldPanel.hidden = true;
+    newPanel.hidden = false;
+    const enteringClass = newPanel.id === 'panel-overview'
+        ? 'project__overview--entering'
+        : 'project__designs--entering';
+    newPanel.classList.add(enteringClass);
 }
 
 function activate(tab) {
@@ -175,9 +106,7 @@ function activate(tab) {
     animateSubnavWidth(isOverview);
 
     const newPanel = document.getElementById(tab.getAttribute('aria-controls'));
-    // Overview sits to the left of Designs in the toggle, so switching to
-    // Designs enters from the right, and switching to Overview enters from the left
-    switchPanel(activePanel, newPanel, isOverview);
+    switchPanel(activePanel, newPanel);
     activePanel = newPanel;
 
     // Lazily hydrate media the first time the Designs tab is opened
@@ -196,14 +125,22 @@ function activate(tab) {
 
 tabs.forEach(tab => tab.addEventListener('click', () => activate(tab)));
 
-// basic keyboard support (left/right arrow between the two toggle buttons)
-document.querySelector('.navbar__toggle').addEventListener('keydown', e => {
+// Use automatic tab activation with the standard arrow and boundary keys.
+document.querySelector('.navbar__toggle-buttons').addEventListener('keydown', e => {
     if (!e.target.matches('.navbar__toggle-item')) return;
     const list = Array.from(tabs);
     const i = list.indexOf(document.activeElement);
-    if (e.key === 'ArrowRight') list[(i + 1) % list.length].focus();
-    if (e.key === 'ArrowLeft') list[(i - 1 + list.length) % list.length].focus();
-    if (e.key === 'Enter' || e.key === ' ') activate(document.activeElement);
+    let nextIndex = i;
+
+    if (e.key === 'ArrowRight') nextIndex = (i + 1) % list.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (i - 1 + list.length) % list.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = list.length - 1;
+    else return;
+
+    e.preventDefault();
+    list[nextIndex].focus();
+    activate(list[nextIndex]);
 });
 
 // Add scroll listener to update navbar toggle buttons styles

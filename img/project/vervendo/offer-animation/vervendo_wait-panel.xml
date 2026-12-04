@@ -56,7 +56,7 @@
       <g id="wait_panel">
         <path id="wait_bg" class="wait-cls-1" d="M0,24.43H230.51a0,0,0,0,1,0,0V259a11,11,0,0,1-11,11H11A11,11,0,0,1,0,259V24.43A0,0,0,0,1,0,24.43Z"/>
         <polygon id="wait_unloaded" class="wait-cls-2" points="230.36 0 249.12 12.92 230.36 24.43 0 24.43 18.76 12.92 0 0 230.36 0"/>
-<svg class="email-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg class="email-icon" xmlns="http://www.w3.org/2000/svg" width="249.12" height="249.12" viewBox="0 0 512 512">
   <defs>
     <style>
       .cls-1 {
@@ -97,7 +97,7 @@
     </style>
   </defs>
   
-  <g id="Icons">    
+  <g id="Icons" transform="translate(96 0) scale(0.6)">
     <g class="email">
     <path class="cls-2" d="M431.54,170.56V397.62a13.06,13.06,0,0,1-13.07,13.05H48.41a13,13,0,0,1-13-13.05V170.56a13,13,0,0,1,13-13.06H418.47a13.08,13.08,0,0,1,12.46,9.11A13.21,13.21,0,0,1,431.54,170.56Z" />
     <path class="cls-3" d="M202.64,284.09l-30.17,17.3L35.35,195V170.57a12.9,12.9,0,0,1,.61-3.95,13.07,13.07,0,0,1,9.56-8.8Z" />

@@ -18,6 +18,12 @@ html {
     scrollbar-gutter: stable;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 *,
 *::after,
 *::before {

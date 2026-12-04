@@ -1,2 +1,2 @@
 # portfolio
-My personal portfolio, showcasing my the work I've done as a designer and developer over the years.
+My personal portfolio, showcasing my work as a designer and developer.

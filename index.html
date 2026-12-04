@@ -26,7 +26,8 @@
         rel="stylesheet">
 
 
-    <script defer src="dist/js/script.min.js"></script>
+    <script defer src="dist/js/starfield-animation.min.js"></script>
+    <script defer src="dist/js/hero-intro-animation.min.js"></script>
 
 </head>
 
@@ -36,7 +37,7 @@
   A big thank you to Slawomir Chodnicki for his guide in understanding how to build this mesmerizing starry background.
   https://betterprogramming.pub/fun-with-html-canvas-lets-create-a-star-field-a46b0fed5002
   -->
-    <canvas id="canvas"></canvas>
+    <canvas id="canvas" aria-hidden="true"></canvas>
 
 
     <!-- Sidebar -->
@@ -64,7 +65,7 @@
                     <h1 class="header__title stagger">Developer</h1>
                 </div>
             </div>
-            <p class="header__body stagger">with a tremendous passion for the web.</p>
+            <p class="header__body stagger">I love working on the web.</p>
         </header>
 
         <!-- About -->
@@ -72,9 +73,9 @@
         <div class="about">
             <h2 class="about__heading">About Me</h2>
             <p class="about__body">
-                Technology was a vital part of my life from a young age. When the internet arrived, I became curious and
-                wanted to learn everything about it. I fell in love with its structural and visual building blocks, HTML
-                and CSS, and with interfaces in all their forms.
+                Technology has been part of my life since I was young. When I discovered the internet, I wanted to
+                understand how it worked. I was drawn to HTML and CSS, and to the way interfaces combine structure and
+                visual design.
             </p>
             <p class="about__body">
                 From 2007 to 2017, I spent a decade practicing design and web development through personal projects. In
@@ -89,13 +90,11 @@
             </p>
 
             <ul class="about__list">
-                </li>
                 <li class="about__list-item"><img src="img/icons/icon-ui-ux.svg" alt="UI/UX Icon">UI/UX<br>Designer</li>
                 <li class="about__list-item"><img src="img/icons/icon-web-design.svg"
-                        alt="Web Design Icon">Web<br>Designer
-                </li>
+                        alt="Web Design Icon">Web<br>Designer</li>
                 <li class="about__list-item"><img src="img/icons/icon-web-dev.svg"
-                        alt="Web Development Icon">Web<br>Developer
+                        alt="Web Development Icon">Web<br>Developer</li>
             </ul>
         </div>
 
@@ -129,11 +128,8 @@
                         <h3 class="experience__name">Digital Shovel</h3>
                         <span class="experience__date">Jan 2022 - Jan 2026</span>
                     </div>
-                    <p class="experience__body">Digital Shovel helps businesses scale crypto mining operations with
-                        turn-key mobile
-                        units. With low energy cost, and high security, they help businesses with managed and unmanaged
-                        miner
-                        hosting.</p>
+                    <p class="experience__body">Digital Shovel builds turnkey mobile units for crypto mining and
+                        offers managed and unmanaged hosting, with a focus on low energy costs and security.</p>
                 </div>
                 <div class="experience__roles">
                     <h4 class="experience__subheading">My Roles</h4>
@@ -143,10 +139,12 @@
                         <li class="tag tag__role">Branding</li>
                         <li class="tag tag__role">Animation</li>
                         <li class="tag tag__role">Marketing</li>
+                        <li class="tag tag__role">Merchandise</li>
                     </ul>
                     <p class="experience__body">
-                        Responsible for building UI components, graphics, animations, presentations, and advertising
-                        campaigns.
+                        I designed and built the responsive marketing site, including CSS pseudo-3D product views and
+                        the company's first online lead form. I also worked on MiniPod Manager, an internal PCB test
+                        tool, MJML email templates, funding decks, and branded event merchandise.
                     </p>
                 </div>
                 <div class="experience__skills">
@@ -171,7 +169,7 @@
                     </ul>
                 </div>
                 <div class="experience__links">
-                    <a href="https://www.digitalshovel.com"
+                    <a href="https://www.digitalshovel.com/btc"
                         class="button button--transparent button--external button--external-yellow" target="_blank">Live
                         Website</a>
                     <a href="digital-shovel.html" class="button button--yellow">Project Details</a>
@@ -197,9 +195,8 @@
                         <h3 class="experience__name">Vervendo</h3>
                         <span class="experience__date">Aug 2020 - Jan 2022</span>
                     </div>
-                    <p class="experience__body">A startup company building an innovative online booking platform to
-                        personalize and
-                        enhance travelling experiences.</p>
+                    <p class="experience__body">Vervendo was a startup developing an online booking platform where
+                        travellers could compare tailored offers from hosts.</p>
                 </div>
                 <div class="experience__roles">
                     <h4 class="experience__subheading">My Roles</h4>
@@ -208,11 +205,12 @@
                         <li class="tag tag__role">UI / UX</li>
                         <li class="tag tag__role">Branding</li>
                         <li class="tag tag__role">Animation</li>
-                        <li class="tag tag__role">Marketing</li>
+                        <li class="tag tag__role">Graphics</li>
+                        <li class="tag tag__role">Ad Campaigns</li>
                     </ul>
                     <p class="experience__body">
-                        Responsible for building UI components, graphics, animations, presentations, and advertising
-                        campaigns.
+                        I designed desktop and mobile booking flows, built responsive front-end components for host
+                        offers, and developed the Vervendo brand system, illustrations, and campaign assets.
                     </p>
                 </div>
                 <div class="experience__skills">
@@ -245,7 +243,6 @@
                 </div>
             </div>
         </div>
-        </div>
 
         <div class="divider--medium">
             <img src="img/divider-vertical.svg" alt="Vertical Divider Graphic">
@@ -265,25 +262,32 @@
                         <h3 class="experience__name">Equal Play</h3>
                         <span class="experience__date">Sept 2020 - Apr 2021</span>
                     </div>
-                    <p class="experience__body">An online gaming hub highlighting the disproportion of gender in the
-                        video
-                        game
-                        industry, as well as showcasing female and trans designers, developers, artists, and engineers
-                        of the
-                        industry.</p>
+                    <p class="experience__body">An online gaming hub exploring gender representation in the video
+                        game industry and highlighting the work of women and trans designers, developers, artists, and
+                        engineers.</p>
                 </div>
                 <div class="experience__roles">
                     <h4 class="experience__subheading">My Roles</h4>
                     <ul class="tag__list">
-                        <li class="tag tag__role">Branding</li>
                         <li class="tag tag__role">UI / UX</li>
-                        <li class="tag tag__role">Marketing</li>
+                        <li class="tag tag__role">Front-end</li>
+                        <li class="tag tag__role">Graphics</li>
+                        <li class="tag tag__role">Branding</li>
+                        <li class="tag tag__role">Ad Campaign</li>
                     </ul>
                     <p class="experience__body">
-                        Responsible for building the brand, including colors, type, icons, patterns, and the logo. As
-                        well as
-                        designing the UI/UX prototype of the website.
+                        I created the visual identity, including the colour palette, typography, logo, custom icon sets,
+                        and patterns. I also designed a streaming-inspired UI/UX prototype and motion teaser, and built
+                        the static landing page with HTML, CSS, and JavaScript.
                     </p>
+                </div>
+                <div class="experience__skills">
+                    <h4 class="experience__subheading">Technologies Used</h4>
+                    <ul class="tag__list">
+                        <li data-tag="html" class="tag tag__skill">HTML</li>
+                        <li data-tag="css" class="tag tag__skill">CSS</li>
+                        <li data-tag="js" class="tag tag__skill">JavaScript</li>
+                    </ul>
                 </div>
                 <div class="experience__skills">
                     <h4 class="experience__subheading">Software Used</h4>
@@ -293,6 +297,7 @@
                         <li data-tag="ae" class="tag tag__skill">After Effects</li>
                         <li data-tag="id" class="tag tag__skill">InDesign</li>
                         <li data-tag="figma" class="tag tag__skill">Figma</li>
+                        <li data-tag="vscode" class="tag tag__skill">VS Code</li>
                     </ul>
                 </div>
                 <div class="experience__links">
@@ -336,7 +341,7 @@
                         <li class="tag tag__role">UI / UX</li>
                     </ul>
                     <p class="experience__body">
-                        Rebranded the company with new color palette, icons, and logo. Also, designed the UI of their
+                        Rebranded the company with a new colour palette, icons, and logo. Also, designed the UI of their
                         website.
                     </p>
                 </div>
@@ -397,14 +402,14 @@
                         <li class="tag tag__role">UI / UX</li>
                         <li class="tag tag__role">Front-end</li>
                         <li class="tag tag__role">Animation</li>
+                        <li class="tag tag__role">Graphics</li>
                         <li class="tag tag__role">Branding</li>
-                        <li class="tag tag__role">Marketing</li>
+                        <li class="tag tag__role">Ad Campaigns</li>
                     </ul>
-                    <p class="project__body">
-                        Tasked to design and develop our landing page; polish and maintain our website; build our brand;
-                        create
-                        logos,
-                        icons, social posts, and livestream overlays; write, edit, and proof-read documents.
+                    <p class="experience__body">
+                        I designed and built the static GSAP-animated landing page, customized and maintained the main
+                        Joomla website, developed the brand and tournament logos, and produced match-day rankings,
+                        stats, and livestream graphics under tight deadlines.
                     </p>
                 </div>
                 <div class="experience__skills">
@@ -423,7 +428,7 @@
                     <ul class="tag__list">
                         <li data-tag="ps" class="tag tag__skill">Photoshop</li>
                         <li data-tag="ai" class="tag tag__skill">Illustrator</li>
-                        <li data-tag="xd" class="tag tag__skill">Adobe Xd</li>
+                        <li data-tag="xd" class="tag tag__skill">XD</li>
                         <li data-tag="vscode" class="tag tag__skill">VS Code</li>
                         <li data-tag="figma" class="tag tag__skill">Figma</li>
                     </ul>

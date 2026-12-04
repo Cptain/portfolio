@@ -8,7 +8,7 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon.png">
 
-    <title>Portfolio of Nicholas Panayotakos | Captain Design</title>
+    <title>Portfolio of Nicholas Panayotakos | Equal Play</title>
 
     <link rel="stylesheet" href="dist/css/style.min.css">
 
@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
 
-    <script defer src="dist/js/script.min.js"></script>
+    <script defer src="dist/js/starfield-animation.min.js"></script>
     <script defer src="dist/js/tabs.min.js"></script>
     <script defer src="dist/js/videos.min.js"></script>
     <script defer src="dist/js/slideshow.min.js"></script>
@@ -37,7 +37,7 @@
   A big thank you to Slawomir Chodnicki for his guide in understanding how to build this mesmerizing starry background.
   https://betterprogramming.pub/fun-with-html-canvas-lets-create-a-star-field-a46b0fed5002
   -->
-    <canvas id="canvas"></canvas>
+    <canvas id="canvas" aria-hidden="true"></canvas>
 
     <nav class="navbar">
         <a class="navbar__back" href="index.html">
@@ -45,7 +45,7 @@
             <span class="navbar__back-text">Back</span>
         </a>
 
-        <div class="navbar__toggle-buttons">
+        <div class="navbar__toggle-buttons" role="tablist" aria-label="Project sections">
             <span class="navbar__toggle-indicator" aria-hidden="true"></span>
             <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
                 aria-controls="panel-overview" aria-selected="true">
@@ -57,7 +57,7 @@
             </button>
         </div>
 
-        <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
+        <div class="navbar__toggle">
             <div class="subnav-stack">
                 <ul class="subnav subnav--show">
                     <li><a href="#roles" class="subnav__item">Roles</a></li>
@@ -79,6 +79,7 @@
     </nav>
 
     <main class="project">
+        <h1 class="visually-hidden">Equal Play project case study</h1>
         <img class="project__logo" src="img/project/equal-play/equal-play_logo_purple.svg" alt="Equal Play Logo">
 
         <section class="project__overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
@@ -93,13 +94,11 @@
                                 <h3 class="roles__heading roles__heading--primary">UI/UX</h3>
                             </div>
                             <div class="roles__body">
-                                <p>We split the homepage into the five categories that
-                                    our platform offers: discoverability, timelines,
-                                    suggestions, interviews, and miscellaneous.
+                                <p>Working within our thesis scope, I structured the homepage into five core pathways:
+                                    discoverability, timelines, suggestions, interviews, and miscellaneous.
                                 </p>
-                                <p>The discover library follows layouts from popular
-                                    streaming platforms like Twitch and Netflix to
-                                    retain user familiarity.
+                                <p>To let visitors explore without onboarding friction, I modelled the discovery library
+                                    on familiar streaming layouts like Twitch and Netflix.
                                 </p>
                             </div>
                         </div>
@@ -109,7 +108,8 @@
                                 <h3 class="roles__heading roles__heading--primary">Front-end</h3>
                             </div>
                             <div class="roles__body">
-                                <p>Developed the static landing page for landing page using HTML, CSS, and JavaScript.
+                                <p>I translated the layout directly into a responsive static landing page using HTML,
+                                    CSS, and JavaScript, refining spacing and interactions in the browser.
                                 </p>
                             </div>
                         </div>
@@ -122,11 +122,8 @@
                                     <h3 class="roles__heading roles__heading--primary">Graphics</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Designed two sets of icons, ten icons each, in two colour themes for gaming
-                                        genres and
-                                        roles in the
-                                        industry.</p>
-                                    <p>Enriched the backgrounds with texture by designing four patterns.</p>
+                                    <p>I designed two 10-icon sets in complementary colour themes to filter gaming
+                                        genres and industry roles, plus four textured background patterns.</p>
                                 </div>
                             </div>
                             <div class="roles__container">
@@ -135,10 +132,8 @@
                                     <h3 class="roles__heading roles__heading--primary">Branding</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Responsible for developing the color palette, designing the logo, patterns, and
-                                        icons, as
-                                        well as
-                                        pairing fonts that project the concept of gaming.</p>
+                                    <p>I created the visual identity, including the colour palette, logo, patterns,
+                                        icons, and typography, to give the project a bold and inclusive look.</p>
                                 </div>
                             </div>
                         </div>
@@ -149,7 +144,8 @@
                                     <h3 class="roles__heading roles__heading--primary">Ad Campaign</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Created a motion graphic teaser as part of the marketing.</p>
+                                    <p>I created a motion-graphic teaser to introduce Equal Play's mission and showcase
+                                        the brand identity in motion.</p>
                                 </div>
                             </div>
                         </div>
@@ -165,19 +161,11 @@
                 <div class="palette__summary">
                     <div class="palette__summary-overview">
                         <div class="palette__summary-description">
-                            <p class="palette__descripz tion">The goal was to add a third color to the palette to
-                                enhance the
-                                energetic
-                                atmosphere
-                                that fits esports and our competitive environment.</p>
-                            <p class="palette__description">With energy as my focus, I decided to build the theme around
-                                the
-                                colors of the
-                                sun.
-                                The yellow was paired with a new reddish orange, while also utilizing radial gradients
-                                to
-                                further add to
-                                the concept.</p>
+                            <p class="palette__description">I paired deep and light purple with red, yellow, and cool
+                                gray accents to move away from common gendered gaming colour cues.</p>
+                            <p class="palette__description">Purple anchors the interface, while red and yellow draw
+                                attention to actions, category filters, and stories about women, trans, and non-binary
+                                creators.</p>
                         </div>
                         <div class="palette__summary-swatches">
                             <div class="palette__swatches-item palette--equal-play-dark-purple"></div>
@@ -189,7 +177,7 @@
                         </div>
                     </div>
                     <div class="palette__summary-distribution">
-                        <h4 class="palette__distribution-heading">Color Distribution</h4>
+                        <h3 class="palette__distribution-heading">Colour Distribution</h3>
                         <div class="palette__distribution-bars palette__distribution-bars--equal-play">
                             <div class="palette--equal-play-dark-purple"></div>
                             <div class="palette--equal-play-light-purple"></div>
@@ -201,28 +189,34 @@
                     </div>
                     <div class="palette__summary-values palette__summary-values--equal-play">
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Deep Purple</h6>
-                            <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
+                            <p class="palette__values-heading">Deep Purple</p>
+                            <p class="palette__values-body">Used for primary backgrounds, section anchors, and brand
+                                framing.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Light Purple</h6>
-                            <p class="palette__values-body">Used for text, buttons, graphics, and backgrounds.</p>
+                            <p class="palette__values-heading">Light Purple</p>
+                            <p class="palette__values-body">Used for highlights, role icons, interactive cards, and
+                                borders.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Dark Red</h6>
-                            <p class="palette__values-body">Used for buttons, backgrounds, and graphics.</p>
+                            <p class="palette__values-heading">Dark Red</p>
+                            <p class="palette__values-body">Used for secondary calls-to-action, tags, and timeline
+                                markers.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Light Red</h6>
-                            <p class="palette__values-body">Used for backgrounds, dividers, and graphics.</p>
+                            <p class="palette__values-heading">Light Red</p>
+                            <p class="palette__values-body">Used for genre icons, active states, and graphic accents.
+                            </p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Yellow</h6>
-                            <p class="palette__values-body">Used for backgrounds, dividers, and graphics.</p>
+                            <p class="palette__values-heading">Yellow</p>
+                            <p class="palette__values-body">Used for primary emphasis, badges, and key interactive
+                                cues.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Gray</h6>
-                            <p class="palette__values-body">Used for backgrounds, dividers, and graphics.</p>
+                            <p class="palette__values-heading">Gray</p>
+                            <p class="palette__values-body">Used for legible body copy, subtle dividers, and surface
+                                contrast.</p>
                         </div>
                     </div>
                 </div>
@@ -235,9 +229,9 @@
                 <h2 class="section__heading">Typography</h2>
                 <div class="type">
                     <div class="type__container">
-                        <h4 class="type__heading">Primary Font</h4>
+                        <h3 class="type__heading">Primary Font</h3>
                         <div class="type__container--name">
-                            <h5 class="type__name type__name--montserrat">Montserrat</h5>
+                            <h4 class="type__name type__name--montserrat">Montserrat</h4>
                             <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
                             <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
                             <span class="type__chars">1234567890</span>
@@ -245,42 +239,36 @@
                         <ul class="type__list">
                             <li class="type__list-item">Body Copy</li>
                             <li class="type__list-item">Buttons</li>
-                            <li class="type__list-item">Table Headings</li>
-                            <li class="type__list-item">Table Subheadings</li>
-                            <li class="type__list-item">Table Body</li>
+                            <li class="type__list-item">Navigation</li>
+                            <li class="type__list-item">Filter Labels</li>
+                            <li class="type__list-item">Interview Copy</li>
                         </ul>
                         <div class="type__container--body">
-                            <p class="type__body">Working with games of the sports genre, required displaying data
-                                visually
-                                almost
-                                constantly. Consequently, typography was the main challenge. The task was to find a
-                                family
-                                that offered
-                                an extensive selection of weights to ensure flexibility.</p>
-                            <p class="type__body">The answer was 'Montserrat', offering a myriad of different weights to
-                                work. </p>
-                            <p class="type__body">Wide and smooth characters paired well with the tall and condensed
-                                secondary font,
-                                as well as with our vibrant colours.</p>
+                            <p class="type__body">The site combines a streaming-style discovery library, timelines,
+                                and creator interviews, so the primary typeface needed to stay legible across different
+                                content and sizes.</p>
+                            <p class="type__body">I chose Montserrat for its range of weights and geometric forms,
+                                which work across editorial text and interface controls.</p>
+                            <p class="type__body">Its open letterforms pair well with the condensed display font and
+                                bright palette.</p>
                         </div>
                     </div>
                     <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
                     <div class="type__container">
-                        <h4 class="type__heading">Display Font</h4>
+                        <h3 class="type__heading">Display Font</h3>
                         <div class="type__container--name">
-                            <h5 class="type__name type__name--gobold">Gobold Thin</h5>
+                            <h4 class="type__name type__name--gobold">Gobold Thin</h4>
                             <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
                             <span class="type__chars">1234567890</span>
                         </div>
                         <ul class="type__list">
-                            <li class="type__list-item">Numericals</li>
-                            <li class="type__list-item">Headings</li>
+                            <li class="type__list-item">Timeline Dates</li>
+                            <li class="type__list-item">Section Headings</li>
                         </ul>
                         <div class="type__container--body">
-                            <p class="type__body">For headings on the website and our articles, we used 'Gobold'. A font
-                                with bold and
-                                tall characteristics aligned both with our theme and our competitive esports
-                                environment.
+                            <p class="type__body">I paired Montserrat with Gobold Thin for hero headings, section
+                                titles, and timeline dates. Its tall proportions add an arcade-inspired note while
+                                keeping the text easy to read.
                             </p>
                         </div>
                     </div>
@@ -296,10 +284,9 @@
                     <img class="logo__primary" src="img/project/equal-play/equal-play_logo_purple.svg"
                         alt="Equal Play Purple Logo">
 
-                    <p class="content__body">The script font, 'Cortado', perfectly captures the energy our brand drives
-                        for. The
-                        letters exceed outside the confines of the equal sign, reflecting current female and non-binary
-                        gamers.
+                    <p class="content__body">The script font Cortado gives the logo an energetic feel. Its letters
+                        extend beyond the equal sign, a nod to women, trans, and non-binary gamers challenging industry
+                        boundaries.
                     </p>
 
                     <div class="logo__variants">
@@ -318,10 +305,8 @@
             <!-- Icons -->
             <div id="icons" class="container">
                 <h2 class="section__heading">Icons</h2>
-                <p class="content__body">This set represents roles in the gaming industry, designed for the discovery
-                    page
-                    to
-                    filter through professionals.</p>
+                <p class="content__body">These icons help visitors filter the discovery page by gaming industry
+                    role.</p>
                 <div class="icons__grid icons__grid--equal-play">
                     <img src="img/project/equal-play/icons/purple/animator.svg" alt="Animator">
                     <img src="img/project/equal-play/icons/purple/artist.svg" alt="Artist">
@@ -334,10 +319,7 @@
                     <img src="img/project/equal-play/icons/purple/visual%20fx.svg" alt="Visual FX">
                     <img src="img/project/equal-play/icons/purple/writer.svg" alt="Writer">
                 </div>
-                <p class="content__body">This set represents video game genres, designed for the discovery page to
-                    filter
-                    through
-                    gaming titles.</p>
+                <p class="content__body">These icons help visitors filter the discovery page by game genre.</p>
                 <div class="icons__grid icons__grid--equal-play">
                     <img src="img/project/equal-play/icons/red/adventure.svg" alt="Adventure">
                     <img src="img/project/equal-play/icons/red/fighting.svg" alt="Fighting">
@@ -357,18 +339,14 @@
             <!-- Patterns -->
             <div id="patterns" class="container">
                 <h2 class="section__heading">Patterns</h2>
-                <p class="content__body">Our pattern designs were created with a mix of both orderly and rebellious
-                    attitude.</p>
+                <p class="content__body">The patterns pair orderly geometric shapes with a more rebellious, graffiti-inspired style.</p>
                 <div class="mockup flex ai-c gap-1">
                     <img class="mockup__mobile-offers" src="img/project/equal-play/patterns/project/Rectangle%2051.png"
                         alt="Discover Text Pattern">
                     <img class="mockup__mobile-offers" src="img/project/equal-play/patterns/project/Rectangle%2053.png"
                         alt="Equal Worth Change Pattern">
                 </div>
-                <p class="content__body">From graffiti covered walls that shout for change, to geometric symbols showing
-                    the
-                    vast
-                    world of gender.</p>
+                <p class="content__body">Some patterns take inspiration from graffiti and protest walls; others use symbols to represent gender diversity.</p>
                 <div class="mockup flex ai-c gap-1">
                     <img class="mockup__mobile-offers" src="img/project/equal-play/patterns/project/Rectangle%2052.png"
                         alt="Gender Symbols Pattern">
@@ -412,7 +390,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload"
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload"
                                 poster="/videos/equal-play/thumbnails/equal-play.png">
                                 <source src="/videos/equal-play/media/equal-play.webm" type="video/webm" />
                                 <source src="/videos/equal-play/media/equal-play.mp4" type="video/mp4" />
@@ -424,10 +402,8 @@
                                 <span class="caption__title">Equal Play Homepage</span>
                                 <div class="caption__body-container">
                                     <p class="caption__heading">
-                                        I designed the homepage as a <span
-                                            class="text--bold text--italic text--yellow">welcoming gateway</span> to a more inclusive games
-                                        industry, connecting visitors with the work and perspectives of women, trans,
-                                        and non-binary creators.
+                                        I designed the homepage to connect visitors with the work and perspectives of
+                                        women, trans, and non-binary creators in the games industry.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
@@ -436,19 +412,16 @@
                                             stories.
                                         </p>
                                         <p class="caption__text">
-                                            Familiar, streaming-inspired discovery layouts make the library easy to
-                                            explore, while a featured timeline invites visitors to look more closely
-                                            at how game characters are represented over time.
+                                            The discovery library uses familiar streaming layouts. A featured timeline
+                                            traces how game characters have been represented over time.
                                         </p>
                                         <p class="caption__text">
-                                            Interviews bring industry voices forward, and a suggestion form gives
-                                            visitors a direct way to contribute. Together, these features turn the
-                                            homepage into both a discovery hub and an invitation to take part.
+                                            The site also features interviews and a suggestion form for visitors who
+                                            want to contribute.
                                         </p>
                                         <p class="caption__text">
-                                            I translated the design into a responsive static page using HTML, CSS, and
-                                            JavaScript, pairing clear navigation with the project’s energetic visual
-                                            identity.
+                                            I built the responsive page with HTML, CSS, and JavaScript, using the
+                                            project's visual identity throughout.
                                         </p>
                                     </div>
                                 </div>
@@ -507,7 +480,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload">
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload">
                                 <source src="/videos/equal-play/media/equal-play-ad.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
                             </video>
@@ -528,10 +501,8 @@
                                             shaping the industry.
                                         </p>
                                         <p class="caption__text">
-                                            I carried Equal Play’s bold colors and graphic identity into motion to
-                                            give the teaser an energetic feel without losing sight of its message.
-                                            The result is a concise introduction to the platform and the community
-                                            it aims to spotlight.
+                                            I used Equal Play’s colours and graphic style throughout the animation,
+                                            keeping the focus on the platform's message and the creators it features.
                                         </p>
                                     </div>
                                 </div>

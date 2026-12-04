@@ -1,5 +1,96 @@
 @use "../utils" as *;
 
+// Side artwork extends beyond the overview panel's normal paint boundary.
+@include breakpoint-up(md) {
+    .project__overview--iconography {
+        content-visibility: visible;
+    }
+}
+
+.iconography {
+    position: relative;
+
+    > :not(.iconography__artwork) {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__artwork {
+        position: absolute;
+        top: -4rem;
+        left: 50%;
+        z-index: 0;
+        width: calc(100vw - 2rem);
+        height: 35rem;
+        overflow: hidden;
+        pointer-events: none;
+        perspective: 70rem;
+        opacity: 0.4;
+        transform: translateX(-50%);
+        mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 30%, transparent 85%);
+    }
+
+    &__image {
+        position: absolute;
+        display: block;
+        width: clamp(21rem, 29vw, 33rem);
+        max-width: none;
+        border: 0.22rem solid #89b1d5;
+        border-radius: 0.35rem;
+        box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 40%);
+    }
+
+    // Each panel has its own placement so the composition is easy to adjust.
+    &__image--recruitment {
+        top: 4rem;
+        right: calc(50% + 16rem);
+        z-index: 2;
+        transform: rotate(-10deg);
+    }
+
+    &__image--pdu-features {
+        top: 10.5rem;
+        right: calc(50% + 17rem);
+        z-index: 1;
+        transform: rotate(-10deg);
+    }
+
+    &__image--general {
+        top: 17rem;
+        right: calc(50% + 17rem);
+        opacity: 0.6;
+        transform: rotate(-10deg);
+    }
+
+    &__image--navigation {
+        top: 18rem;
+        left: calc(50% + 17rem);
+        opacity: 0.6;
+        z-index: 0;
+        transform: rotate(10deg);
+    }
+
+    &__image--turnkey {
+        top: 4.5rem;
+        left: calc(50% + 16rem);
+        z-index: 2;
+        transform: rotate(10deg);
+    }
+
+    &__image--psu {
+        top: 8rem;
+        z-index: 1;
+        left: calc(50% + 17rem);
+        transform: rotate(10deg);
+    }
+
+    @include breakpoint-down(md) {
+        &__artwork {
+            display: none;
+        }
+    }
+}
+
 .icons__category {
     display: flex;
     flex-direction: column;
@@ -56,6 +147,13 @@
 
         @include breakpoint-down(xsm) {
             grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    &--digital-shovel {
+        @include breakpoint-up(md) {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 0.8rem;
         }
     }
 
@@ -120,7 +218,7 @@
         border: 1px solid var(--blue-800);
         border-radius: 1rem;
         background: var(--blue-900);
-        color: #fff;
+        color: var(--white);
         text-align: center;
         font-size: 0.75rem;
         letter-spacing: 0.04em;
@@ -152,7 +250,7 @@
         place-items: center;
         overflow: hidden;
         border-radius: 0.5rem;
-        background: #fff;
+        background: var(--white);
 
         img {
             display: block;
@@ -187,6 +285,8 @@
     &__grid {
         display: grid;
         grid-template-columns: repeat(7, minmax(0, 1fr));
+        width: 100%;
+        min-width: 0;
         gap: 1rem;
     }
 
@@ -199,7 +299,7 @@
         place-items: center;
         padding: 0.75rem;
         border-radius: 0.75rem;
-        background: #fff;
+        background: var(--white);
 
         &:focus-within {
             outline: 2px solid var(--yellow-400);
@@ -219,7 +319,7 @@
         border: 1px solid var(--blue-800);
         border-radius: 1rem;
         background: var(--blue-900);
-        color: #fff;
+        color: var(--white);
         font-size: 0.75rem;
         letter-spacing: 0.04em;
         box-shadow: 0 0.5rem 1.25rem rgb(0 20 40 / 8%);
@@ -227,7 +327,7 @@
 
         &:hover,
         &:focus-within {
-            border-color: #2a7de1;
+            border-color: var(--digital-shovel-interactive-blue);
             background: var(--blue-1100);
             box-shadow: 0 0.75rem 1.5rem rgb(0 20 40 / 14%);
         }
@@ -267,6 +367,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .media .browser__tab,
+    .media .browser__url-container,
+    .media .play-overlay {
+        transition: none;
+    }
+
     .animation-icons__item {
         transition: none;
     }

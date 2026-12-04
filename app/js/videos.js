@@ -1,26 +1,16 @@
+const videoMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const loadVideoMetadata = (video) => {
+    if (video.dataset.metadataLoaded === 'true') return;
+    video.preload = 'metadata';
+    video.load();
+    video.dataset.metadataLoaded = 'true';
+};
+
 document.querySelectorAll('video').forEach((video) => {
-    // Autoplay is blocked by browsers unless the video is muted
     video.muted = true;
     video.playsInline = true;
-
-    // Preload all videos on page load so metadata and posters are cached
-    // This prevents dark screens when switching between tabs
-    video.load();
-
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-            // intersectionRatio can land at 0.999x due to floating-point rounding,
-            // so check "close to 1" rather than an exact 1.0 equality
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.999) {
-                video.play().catch(() => { }); // catch: browser may still block if not yet muted in time
-            } else {
-                video.pause();
-            }
-        },
-        { threshold: [0, 0.999, 1] }
-    );
-
-    observer.observe(video);
+    video.preload = 'none';
 });
 
 document.querySelectorAll('.media__item').forEach((container) => {
@@ -35,8 +25,10 @@ document.querySelectorAll('.media__item').forEach((container) => {
         media.appendChild(video);
 
         const overlay = document.createElement('button');
+        overlay.type = 'button';
         overlay.className = 'play-overlay';
         overlay.setAttribute('aria-label', 'Play video');
+        if (videoMotionPreference.matches) overlay.classList.add('visible');
         media.appendChild(overlay);
 
         video.muted = true;
@@ -47,11 +39,16 @@ document.querySelectorAll('.media__item').forEach((container) => {
             setTimeout(() => overlay.classList.remove('visible'), 500);
         });
         video.addEventListener('pause', () => overlay.classList.add('visible'));
-        overlay.addEventListener('click', () => video.play().catch(() => { }));
+        overlay.addEventListener('click', () => {
+            loadVideoMetadata(video);
+            video.play().catch(() => { });
+        });
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting && entry.intersectionRatio >= 0.999) {
+                if (entry.isIntersecting) loadVideoMetadata(video);
+
+                if (!videoMotionPreference.matches && entry.isIntersecting && entry.intersectionRatio >= 0.999) {
                     video.play().catch(() => { });
                 } else {
                     video.pause();
@@ -64,68 +61,86 @@ document.querySelectorAll('.media__item').forEach((container) => {
     });
 });
 
+videoMotionPreference.addEventListener('change', (event) => {
+    if (event.matches) {
+        document.querySelectorAll('video').forEach((video) => video.pause());
+    }
+});
+
 /* BROWSER TAB SWITCHING */
 
 document.querySelectorAll('.browser').forEach((browser) => {
     const tabs = browser.querySelector('.browser__tabs');
     if (!tabs) return;
 
-    const tabButtons = tabs.querySelectorAll('.browser__tab');
-    const videos = browser.querySelectorAll('video');
-    const images = browser.querySelectorAll('img');
+    const tabButtons = Array.from(tabs.querySelectorAll('.browser__tab'));
+    const videos = Array.from(browser.querySelectorAll('video'));
+    const images = Array.from(browser.querySelectorAll('.browser__img-container img, .browser > img'));
+    const imageContainers = Array.from(browser.querySelectorAll('.browser__img-container'));
+    const urlContainer = browser.querySelector('.browser__url-container');
+    const openVideoLink = browser.querySelector('[data-browser-open-video]');
 
-    // Load the initially active video immediately
-    const activeButton = tabs.querySelector('.browser__tab--active');
-    if (activeButton) {
-        const activeIndex = Array.from(tabButtons).indexOf(activeButton);
-        if (activeIndex >= 0 && activeIndex < videos.length) {
-            videos[activeIndex].load();
+    const selectTab = (index, focus = false) => {
+        tabButtons.forEach((button, buttonIndex) => {
+            const isActive = buttonIndex === index;
+            button.classList.toggle('browser__tab--active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+            button.tabIndex = 0;
+        });
+
+        urlContainer?.classList.toggle('browser__url-container--collapsed', index !== 0);
+
+        videos.forEach((video, videoIndex) => {
+            const isActive = videoIndex === index;
+            video.hidden = !isActive;
+            video.classList.toggle('browser__video--hidden', !isActive);
+            video.setAttribute('aria-hidden', String(!isActive));
+            const wrapper = video.closest('.media__content--video');
+            if (wrapper) {
+                wrapper.hidden = !isActive;
+                wrapper.classList.toggle('media__content--hidden', !isActive);
+            }
+            if (!isActive) video.pause();
+        });
+
+        images.forEach((image, imageIndex) => {
+            const isActive = index === videos.length + imageIndex;
+            image.hidden = !isActive;
+            const imageContainer = image.closest('.browser__img-container');
+            if (imageContainer) imageContainer.hidden = !isActive;
+        });
+
+        imageContainers.forEach((container) => {
+            if (!container.querySelector('img')) container.hidden = true;
+        });
+
+        if (index < videos.length) {
+            const activeVideo = videos[index];
+            if (!activeVideo.hidden && !activeVideo.closest('[hidden]')) {
+                loadVideoMetadata(activeVideo);
+            }
+            if (openVideoLink && activeVideo.dataset.browserVideoUrl) {
+                openVideoLink.href = activeVideo.dataset.browserVideoUrl;
+            }
         }
-    }
+
+        if (focus) tabButtons[index]?.focus();
+    };
+
+    selectTab(Math.max(0, tabButtons.findIndex((button) => button.classList.contains('browser__tab--active'))));
 
     tabButtons.forEach((button, index) => {
-        button.addEventListener('click', () => {
-            // Remove active class from all tabs
-            tabButtons.forEach((btn) => btn.classList.remove('browser__tab--active'));
+        button.addEventListener('click', () => selectTab(index));
+        button.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
 
-            // Add active class to clicked tab
-            button.classList.add('browser__tab--active');
-
-            // Toggle url-container collapsed state
-            const urlContainer = browser.querySelector('.browser__url-container');
-            if (index === 0) {
-                // Final Design tab - show url container normally
-                urlContainer?.classList.remove('browser__url-container--collapsed');
-            } else {
-                // Other tabs - collapse url container
-                urlContainer?.classList.add('browser__url-container--collapsed');
-            }
-
-            // Hide all videos and images (including their overlays)
-            videos.forEach((video) => {
-                video.style.display = 'none';
-                const overlay = video.parentElement?.querySelector('.play-overlay');
-                if (overlay) {
-                    overlay.style.display = 'none';
-                }
-            });
-            images.forEach((img) => {
-                img.style.display = 'none';
-            });
-
-            // Show the appropriate media for this tab
-            if (index < videos.length) {
-                const video = videos[index];
-                video.style.display = '';
-                const overlay = video.parentElement?.querySelector('.play-overlay');
-                if (overlay) {
-                    overlay.style.display = '';
-                }
-                // Preload the video poster and metadata
-                video.load();
-            } else if (index < videos.length + images.length) {
-                images[index - videos.length].style.display = '';
-            }
+            let nextIndex = index;
+            if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabButtons.length;
+            if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+            if (event.key === 'Home') nextIndex = 0;
+            if (event.key === 'End') nextIndex = tabButtons.length - 1;
+            selectTab(nextIndex, true);
         });
     });
 });

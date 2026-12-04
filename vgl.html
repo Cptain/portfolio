@@ -8,7 +8,7 @@
 
     <link rel="icon" type="image/png" sizes="32x32" href="img/icons/favicon.png">
 
-    <title>Portfolio of Nicholas Panayotakos | Captain Design</title>
+    <title>Portfolio of Nicholas Panayotakos | VGL Esports</title>
 
     <link rel="stylesheet" href="dist/css/style.min.css">
 
@@ -25,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
 
-    <script defer src="dist/js/script.min.js"></script>
+    <script defer src="dist/js/starfield-animation.min.js"></script>
     <script defer src="dist/js/videos.min.js"></script>
     <script defer src="dist/js/tabs.min.js"></script>
 </head>
@@ -35,7 +35,7 @@
   A big thank you to Slawomir Chodnicki for his guide in understanding how to build this mesmerizing starry background.
   https://betterprogramming.pub/fun-with-html-canvas-lets-create-a-star-field-a46b0fed5002
   -->
-    <canvas id="canvas"></canvas>
+    <canvas id="canvas" aria-hidden="true"></canvas>
 
     <nav class="navbar">
         <a class="navbar__back" href="index.html">
@@ -43,7 +43,7 @@
             <span class="navbar__back-text">Back</span>
         </a>
 
-        <div class="navbar__toggle-buttons">
+        <div class="navbar__toggle-buttons" role="tablist" aria-label="Project sections">
             <span class="navbar__toggle-indicator" aria-hidden="true"></span>
             <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
                 aria-controls="panel-overview" aria-selected="true">
@@ -55,7 +55,7 @@
             </button>
         </div>
 
-        <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
+        <div class="navbar__toggle">
             <div class="subnav-stack">
                 <ul class="subnav subnav--show">
                     <li><a href="#roles" class="subnav__item">Roles</a></li>
@@ -66,13 +66,15 @@
                 <ul class="subnav subnav--hidden">
                     <li><a href="#ui-ux" class="subnav__item">UI/UX</a></li>
                     <li><a href="#illustrations" class="subnav__item">Illustrations</a></li>
+                    <li><a href="#contact" class="subnav__item">Contact</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <main class="project">
-        <img class="project__logo" src="img/project/vgl/vgl-logo_dark-blue 1.svg" alt="VGL eSports Logo">
+        <h1 class="visually-hidden">VGL Esports project case study</h1>
+        <img class="project__logo" src="img/project/vgl/vgl-logo_dark-blue 1.svg" alt="VGL Esports logo">
 
         <section class="project__overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
             <!-- Roles -->
@@ -86,9 +88,9 @@
                                 <h3 class="roles__heading roles__heading--primary">UI/UX</h3>
                             </div>
                             <div class="roles__body">
-                                <p>Designed a static landing page displaying the leagues we conduct and who we are.
+                                <p>I designed a static landing page to introduce VGL and its leagues.
                                 </p>
-                                <p>Customized the main website template to enhance UX and fit the brand's identity.
+                                <p>I adapted the main website template to better match the VGL brand and make league information easier to use.
                                 </p>
                             </div>
                         </div>
@@ -98,8 +100,7 @@
                                 <h3 class="roles__heading roles__heading--primary">Front-end</h3>
                             </div>
                             <div class="roles__body">
-                                <p>Developed the static landing page, maintained and wrote code for the main website
-                                    built on Joomla.</p>
+                                <p>I developed the static landing page and maintained the main Joomla website, supporting its live league content and updates.</p>
                             </div>
                         </div>
                     </div>
@@ -111,7 +112,7 @@
                                     <h3 class="roles__heading roles__heading--primary">Animation</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Designed and animated web elements for our landing page using GSAP.</p>
+                                    <p>I designed and animated web elements for our landing page using GSAP.</p>
                                 </div>
                             </div>
                             <div class="roles__container">
@@ -120,8 +121,7 @@
                                     <h3 class="roles__heading roles__heading--primary">Graphics</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Created visuals that represented stats, rankings, match and league results, that
-                                        were used for social media posts and to highlight the winners.</p>
+                                    <p>I created graphics for statistics, rankings, match and league results, social posts, and winner announcements.</p>
                                 </div>
                             </div>
                         </div>
@@ -132,8 +132,7 @@
                                     <h3 class="roles__heading roles__heading--primary">Branding</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Designed the logo, color theme, and type system, as well as logos for leagues and
-                                        tournaments.</p>
+                                    <p>I designed the logo, colour theme, and type system, along with identities for leagues and tournaments.</p>
                                 </div>
                             </div>
                             <div class="roles__container">
@@ -142,8 +141,7 @@
                                     <h3 class="roles__heading roles__heading--primary">Ad Campaigns</h3>
                                 </div>
                                 <div class="roles__body">
-                                    <p>Prepared all graphics for all social media posts, working often under extremely
-                                        tight deadlines and schedules.</p>
+                                    <p>I prepared social media graphics under tight schedules, including fast match-day turnarounds.</p>
                                 </div>
                             </div>
                         </div>
@@ -159,19 +157,10 @@
                 <div class="palette__summary">
                     <div class="palette__summary-overview">
                         <div class="palette__summary-description">
-                            <p class="palette__description">The goal was to add a third color to the palette to enhance
-                                the
-                                energetic
-                                atmosphere
-                                that fits esports and our competitive environment.</p>
-                            <p class="palette__description">With energy as my focus, I decided to build the theme around
-                                the
-                                colors of the
-                                sun.
-                                The yellow was paired with a new reddish orange, while also utilizing radial gradients
-                                to
-                                further add to
-                                the concept.</p>
+                            <p class="palette__description">I added a third colour to give the palette more energy and
+                                suit the competitive esports setting.</p>
+                            <p class="palette__description">The colours take inspiration from the sun: yellow and
+                                reddish orange, with radial gradients used throughout the design.</p>
                         </div>
                         <div class="palette__summary-swatches">
                             <div class="palette__swatches-item palette--vgl-white"></div>
@@ -181,7 +170,7 @@
                         </div>
                     </div>
                     <div class="palette__summary-distribution">
-                        <h4 class="palette__distribution-heading">Color Distribution</h4>
+                        <h3 class="palette__distribution-heading">Colour Distribution</h3>
                         <div class="palette__distribution-bars palette__distribution-bars--vgl">
                             <div class="palette--vgl-white"></div>
                             <div class="palette--vgl-yellow"></div>
@@ -191,19 +180,19 @@
                     </div>
                     <div class="palette__summary-values">
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">White</h6>
-                            <p class="palette__values-body">Used for all purposes throughout the entire brand.</p>
+                            <p class="palette__values-heading">White</p>
+                            <p class="palette__values-body">Used for text, backgrounds, and contrast across the brand.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Yellow</h6>
+                            <p class="palette__values-heading">Yellow</p>
                             <p class="palette__values-body">Used for text, buttons, graphics, and backgrounds.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Dark Gray</h6>
+                            <p class="palette__values-heading">Dark Gray</p>
                             <p class="palette__values-body">Used for buttons, backgrounds, and graphics.</p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Orange</h6>
+                            <p class="palette__values-heading">Orange</p>
                             <p class="palette__values-body">Used for backgrounds, dividers, and graphics.</p>
                         </div>
                     </div>
@@ -217,9 +206,9 @@
                 <h2 class="section__heading">Typography</h2>
                 <div class="type">
                     <div class="type__container">
-                        <h4 class="type__heading">Primary Font</h4>
+                        <h3 class="type__heading">Primary Font</h3>
                         <div class="type__container--name">
-                            <h5 class="type__name type__name--montserrat">Montserrat</h5>
+                            <h4 class="type__name type__name--montserrat">Montserrat</h4>
                             <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
                             <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
                             <span class="type__chars">1234567890</span>
@@ -232,25 +221,17 @@
                             <li class="type__list-item">Table Body</li>
                         </ul>
                         <div class="type__container--body">
-                            <p class="type__body">Working with games of the sports genre, required displaying data
-                                visually
-                                almost
-                                constantly. Consequently, typography was the main challenge. The task was to find a
-                                family
-                                that offered
-                                an extensive selection of weights to ensure flexibility.</p>
-                            <p class="type__body">The answer was 'Montserrat', offering a myriad of different weights to
-                                work. </p>
-                            <p class="type__body">Wide and smooth characters paired well with the tall and condensed
-                                secondary font,
-                                as well as with our vibrant colours.</p>
+                            <p class="type__body">League pages rely on tables and statistics, so I needed a typeface
+                                with enough weights to create a clear hierarchy.</p>
+                            <p class="type__body">I chose Montserrat for its range of weights and easy-to-read letterforms.</p>
+                            <p class="type__body">Its wide shapes pair well with the condensed display font and bright colours.</p>
                         </div>
                     </div>
                     <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
                     <div class="type__container">
-                        <h4 class="type__heading">Display Font</h4>
+                        <h3 class="type__heading">Display Font</h3>
                         <div class="type__container--name">
-                            <h5 class="type__name type__name--gobold">Gobold Thin</h5>
+                            <h4 class="type__name type__name--gobold">Gobold Thin</h4>
                             <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
                             <span class="type__chars">1234567890</span>
                         </div>
@@ -259,10 +240,8 @@
                             <li class="type__list-item">Headings</li>
                         </ul>
                         <div class="type__container--body">
-                            <p class="type__body">For headings on the website and our articles, we used 'Gobold'. A font
-                                with bold and
-                                tall characteristics aligned both with our theme and our competitive esports
-                                environment.
+                            <p class="type__body">I used Gobold for website and article headings. Its tall, bold
+                                letterforms fit the competitive esports identity.
                             </p>
                         </div>
                     </div>
@@ -304,7 +283,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload"
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload"
                                 poster="/videos/vgl/thumbnails/vgl.png">
                                 <source src="/videos/vgl/media/vgl.webm" type="video/webm" />
                                 <source src="/videos/vgl/media/vgl.mp4" type="video/mp4" />
@@ -313,34 +292,28 @@
                         </div>
                         <div class="media__caption">
                             <div class="caption">
-                                <span class="caption__title">VGL eSports Landing Page</span>
+                                <span class="caption__title">VGL Esports Landing Page</span>
                                 <div class="caption__body-container">
                                     <p class="caption__heading">
-                                        My task was to create a landing
-                                        page that introduces VGL eSports. We aimed for a <span
-                                            class="text--bold text--italic text--yellow">bold, energetic, and
-                                            gamified
-                                            design</span> across all devices.
+                                        I designed a landing page to introduce VGL Esports, using a <span
+                                            class="text--bold text--italic text--yellow">bold, energetic visual style</span>
+                                        across devices.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
-                                            Our goal for the page was to showcase the leagues we conduct, introduce
-                                            who we are, and guide players and teams to the main website.
+                                            The page introduces VGL's leagues and organization, then directs players
+                                            and teams to the main website.
                                         </p>
                                         <p class="caption__text">
-                                            Using Figma, I designed the page to match the VGL brand, including
-                                            its sun-inspired colour theme, type system, and
-                                            logos for our leagues and tournaments.
+                                            In Figma, I matched the VGL brand's sun-inspired colours and type system,
+                                            and created logos for its leagues and tournaments.
                                         </p>
                                         <p class="caption__text">
-                                            To capture the energy of esports, I designed and animated web
-                                            elements using GSAP, bringing the page to life as visitors scroll.
+                                            I used GSAP to animate elements as visitors scroll through the page.
                                         </p>
                                         <p class="caption__text">
-                                            In development, I built the page as a static site with HTML, CSS/SCSS,
-                                            and
-                                            JavaScript. This ensured fast load times and easy deployment, while
-                                            I also maintained the main Joomla-based website.
+                                            I built the static page with HTML, CSS/SCSS, and JavaScript, and also
+                                            maintained the main Joomla website.
                                         </p>
                                     </div>
                                 </div>
@@ -372,24 +345,35 @@
             <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
 
             <!-- Illustrations -->
-            <div id="type-use-cases" class="container">
-                <h2 class="section__heading">Illustrations</h2>
-                <div class="mockup flex flex-col ai-c gap-1">
-                    <p class="content__body">Schedule Table</p>
-                    <img class="mockup__mobile-offers" src="img/project/vgl/vgl_schedule.png"
-                        alt="Schedule Table Mockup for VGL eSports Website">
+            <section id="illustrations" class="container vgl-illustrations" aria-labelledby="illustrations-heading">
+                <h2 id="illustrations-heading" class="section__heading">Illustrations</h2>
+                <div class="vgl-illustrations__grid">
+                    <figure class="vgl-illustrations__item">
+                        <img src="img/project/vgl/vgl_schedule.png" alt="VGL match schedule graphic">
+                        <figcaption class="vgl-illustrations__caption"><strong>Schedule</strong>: Fixture details for quick reference on match day.</figcaption>
+                    </figure>
+                    <figure class="vgl-illustrations__item">
+                        <img src="img/project/vgl/vgl_rankings.png" alt="VGL league rankings graphic">
+                        <figcaption class="vgl-illustrations__caption"><strong>Rankings</strong>: League standings formatted as a shareable graphic.</figcaption>
+                    </figure>
+                    <figure class="vgl-illustrations__item">
+                        <img src="img/project/vgl/vgl_top-player.png" alt="VGL top player of the season graphic">
+                        <figcaption class="vgl-illustrations__caption"><strong>Top Player</strong>: A graphic spotlighting one of the season's leading players.</figcaption>
+                    </figure>
+                    <figure class="vgl-illustrations__item">
+                        <img src="img/project/vgl/vgl_mobile-mockup.svg" alt="VGL mobile website mockup">
+                        <figcaption class="vgl-illustrations__caption"><strong>Mobile Website</strong>: The responsive league site on a phone.</figcaption>
+                    </figure>
+                    <figure class="vgl-illustrations__item">
+                        <img src="img/project/vgl/vgl_player-cards.svg" alt="VGL player card graphics">
+                        <figcaption class="vgl-illustrations__caption"><strong>Player Cards</strong>: Graphics for player, team, and league coverage.</figcaption>
+                    </figure>
+                    <figure class="vgl-illustrations__item">
+                        <img src="img/project/vgl/vgl_rankings-table.svg" alt="VGL rankings table mockup">
+                        <figcaption class="vgl-illustrations__caption"><strong>Rankings Table</strong>: A detailed view of league standings.</figcaption>
+                    </figure>
                 </div>
-                <div class="mockup flex flex-col ai-c gap-1">
-                    <p class="content__body">Rankings Table</p>
-                    <img class="mockup__mobile-offers" src="img/project/vgl/vgl_rankings.png"
-                        alt="Rankings Table Mockup for VGL eSports Website">
-                </div>
-                <div class="mockup flex flex-col ai-c gap-1">
-                    <p class="content__body">Top Player of the Season</p>
-                    <img class="mockup__mobile-offers" src="img/project/vgl/vgl_top-player.png"
-                        alt="Top Player of the Season Mockup for VGL eSports Website">
-                </div>
-            </div>
+            </section>
         </section>
 
         <!-- Contact -->

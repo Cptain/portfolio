@@ -38,6 +38,11 @@ html:has(.lightbox[open]) {
         border: 0;
         background: none;
         cursor: zoom-in;
+
+        &:focus-visible {
+            outline: 3px solid var(--yellow-400);
+            outline-offset: -3px;
+        }
     }
 
     &__image {
@@ -50,8 +55,8 @@ html:has(.lightbox[open]) {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 2.5rem;
-        height: 2.5rem;
+        width: 2.75rem;
+        height: 2.75rem;
         border: 0;
         border-radius: 50%;
         color: white;
@@ -61,6 +66,11 @@ html:has(.lightbox[open]) {
 
         &:hover {
             background-color: var(--blue-500);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--yellow-400);
+            outline-offset: 3px;
         }
 
         &--prev {
@@ -90,7 +100,7 @@ html:has(.lightbox[open]) {
         }
     }
 
-    // Let the Vervendo deck use the full width, with half-overlapping arrows outside the clipped viewport
+    // Keep navigation centered on the image edges, outside the clipped viewport.
     &--overlap-nav {
         position: relative;
         grid-template-columns: minmax(0, 1fr);
@@ -136,18 +146,10 @@ html:has(.lightbox[open]) {
         }
 
         @include breakpoint-down(sm) {
+            width: calc(100% - 1rem);
+
             .slideshow__nav {
                 opacity: 0.85;
-
-                &--prev {
-                    left: 0.5rem;
-                    transform: translateY(-50%);
-                }
-
-                &--next {
-                    right: 0.5rem;
-                    transform: translateY(-50%);
-                }
             }
         }
     }
@@ -172,19 +174,17 @@ html:has(.lightbox[open]) {
         &:hover {
             color: var(--blue-200);
         }
+
+        &:focus-visible {
+            outline: 2px solid var(--yellow-400);
+            outline-offset: 3px;
+        }
     }
 }
 
-// [role="tabpanel"] uses content-visibility: auto, whose paint containment clips anything outside its box,
-// so give it room for the arrows that overhang the slideshow, offset by a matching negative margin
+// Extend the tab panel's paint boundary so it does not clip the deck controls.
 .project__designs:has(.slideshow--overlap-nav) {
-    padding-inline: 1.25rem;
-    margin-inline: -1.25rem;
-
-    @include breakpoint-down(sm) {
-        padding-inline: 0;
-        margin-inline: 0;
-    }
+    overflow-clip-margin: 1.75rem;
 }
 
 .lightbox {
@@ -247,8 +247,8 @@ html:has(.lightbox[open]) {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 2.5rem;
-        height: 2.5rem;
+        width: 2.75rem;
+        height: 2.75rem;
         border: 0;
         border-radius: 50%;
         color: white;
@@ -257,6 +257,11 @@ html:has(.lightbox[open]) {
 
         &:hover {
             background-color: var(--blue-500);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--yellow-400);
+            outline-offset: 3px;
         }
     }
 

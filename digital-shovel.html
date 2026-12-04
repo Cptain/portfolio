@@ -25,14 +25,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet" />
 
-    <script defer src="dist/js/script.min.js"></script>
+    <script defer src="dist/js/starfield-animation.min.js"></script>
     <script defer src="dist/js/tabs.min.js"></script>
     <script defer src="dist/js/videos.min.js"></script>
     <script defer src="dist/js/image-lightbox.min.js"></script>
 </head>
 
 <body>
-    <canvas id="canvas"></canvas>
+    <canvas id="canvas" aria-hidden="true"></canvas>
 
     <nav class="navbar">
         <a class="navbar__back" href="index.html">
@@ -40,7 +40,7 @@
             <span class="navbar__back-text">Back</span>
         </a>
 
-        <div class="navbar__toggle-buttons">
+        <div class="navbar__toggle-buttons" role="tablist" aria-label="Project sections">
             <span class="navbar__toggle-indicator" aria-hidden="true"></span>
             <button type="button" class="navbar__toggle-item navbar__toggle-item--active" role="tab" id="tab-overview"
                 aria-controls="panel-overview" aria-selected="true">
@@ -52,7 +52,7 @@
             </button>
         </div>
 
-        <div class="navbar__toggle" role="tablist" aria-label="Project detail sections">
+        <div class="navbar__toggle">
             <div class="subnav-stack">
                 <ul class="subnav subnav--show">
                     <li><a href="#roles" class="subnav__item">Roles</a></li>
@@ -64,16 +64,20 @@
                 <ul class="subnav subnav--hidden">
                     <li><a href="#ui-ux" class="subnav__item">UI/UX</a></li>
                     <li><a href="#animations" class="subnav__item">Animations</a></li>
-                    <li><a href="#contact" class="subnav__item">Contact</a></li>
+                    <li>
+                        <a href="#slack-emojis" class="subnav__item">Slack Emojis</a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <main class="project">
+        <h1 class="visually-hidden">Digital Shovel project case study</h1>
         <img class="project__logo" src="img/project/digital-shovel/logo.svg" alt="Logo" />
 
-        <section class="project__overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+        <section class="project__overview project__overview--iconography" role="tabpanel" id="panel-overview"
+            aria-labelledby="tab-overview">
             <!-- Roles -->
             <div id="roles" class="container">
                 <h2 class="section__heading">Roles</h2>
@@ -86,12 +90,11 @@
                             </div>
                             <div class="roles__body">
                                 <p>
-                                    Led UI/UX design for Digital Shovel's website and Minipod
-                                    Manager, its proprietary software for remotely managing
-                                    products, including animated icons and backgrounds,
-                                    isometric product illustrations with feature callouts, and
-                                    interactive "exploded view" animations revealing internal
-                                    parts. Also designed a custom Slack emoji set.
+                                    I led UI/UX design for Digital Shovel's website and MiniPod
+                                    Manager, its software for remotely managing mining products.
+                                    My work included animated icons and backgrounds, isometric
+                                    product illustrations, interactive exploded views, and a
+                                    custom Slack emoji set.
                                 </p>
                             </div>
                         </div>
@@ -104,11 +107,11 @@
                             </div>
                             <div class="roles__body">
                                 <p>
-                                    Built the company's static website using HTML, CSS,
-                                    JavaScript, and GSAP, and designed an internal web app for
-                                    PCB testing that auto-validated pass/fail results. Built
-                                    responsive MJML email templates and added a Formspree
-                                    contact form, the company's first web lead channel.
+                                    I built the company's static website with HTML, CSS,
+                                    JavaScript, and GSAP. I also designed a PCB testing app that
+                                    automatically checked pass/fail results, built responsive
+                                    MJML email templates, and added the company's first online
+                                    lead form using Formspree.
                                 </p>
                             </div>
                         </div>
@@ -124,8 +127,8 @@
                                 </div>
                                 <div class="roles__body">
                                     <p>
-                                        Created pseudo-3D product visualizations using pure CSS,
-                                        removing the need for 3D rendering or video. Designed and
+                                        I created pseudo-3D product visualizations using pure CSS,
+                                        removing the need for 3D rendering or video. I also designed and
                                         animated After Effects product demo videos, covering
                                         assembly, delivery, airflow, concrete pouring, crane
                                         lifting, and busway installation for events and
@@ -142,9 +145,9 @@
                                 </div>
                                 <div class="roles__body">
                                     <p>
-                                        Built a full design system, including components, icons,
+                                        I built a full design system, including components, icons,
                                         and logos, for Digital Shovel and its sister brands.
-                                        Designed the Digital Shovel identity, a 5-year anniversary
+                                        I designed the Digital Shovel identity, a 5-year anniversary
                                         logo, the AWS Test Bench logo, and brand identities for
                                         Good Pocket Studios, BluAX, and The Sailing Beard.
                                     </p>
@@ -161,10 +164,10 @@
                                 </div>
                                 <div class="roles__body">
                                     <p>
-                                        Designed ads, banners, flyers, signage, and slideshows for
+                                        I designed ads, banners, flyers, signage, and slideshows for
                                         events and campaigns, plus product manuals, event menus,
-                                        and tradeshow booth mockups. Handled product photography,
-                                        managed all social media content, and built a business
+                                        and tradeshow booth mockups. I handled product photography,
+                                        managed social media content, and built a business
                                         deck used to secure project funding.
                                     </p>
                                 </div>
@@ -178,11 +181,10 @@
                                 </div>
                                 <div class="roles__body">
                                     <p>
-                                        Designed branded merchandise, including hats, hoodies,
+                                        I designed branded merchandise, including hats, hoodies,
                                         lanyards, mugs, pens, shaker bottles, socks, tote bags,
-                                        and t-shirts, then managed procurement and manufacturing
-                                        through China, sourcing suppliers and overseeing quality
-                                        for every event wristband and item produced.
+                                        and t-shirts. I sourced suppliers in China and managed
+                                        production and quality checks, including for event wristbands.
                                     </p>
                                 </div>
                             </div>
@@ -200,17 +202,16 @@
                     <div class="flex gap-2 palette__summary-overview">
                         <div class="palette__summary-description">
                             <p class="palette__description">
-                                The goal was to create a bold, trustworthy identity that
-                                communicates technological expertise and reliability; the core
-                                values of a mining infrastructure company.
+                                The palette was designed to make the brand feel bold and
+                                dependable, while reflecting the technical nature of its
+                                mining infrastructure products.
                             </p>
                             <p class="palette__description">
-                                Pure White and Digital Blue take centre stage as the primary
-                                brand colour, conveying confidence and innovation.
+                                Pure White and Digital Blue are the primary brand colours.
                             </p>
                             <p class="palette__description">
-                                The Blue Gray was added to serve as a contrasting separator
-                                between the white and blue for various subtle UI elements.
+                                Blue Gray adds contrast between white and blue in secondary
+                                interface elements.
                             </p>
                         </div>
                         <div class="palette__summary-swatches">
@@ -225,7 +226,7 @@
                         </div>
                     </div>
                     <div class="palette__summary-distribution">
-                        <h4 class="palette__distribution-heading">Color Distribution</h4>
+                        <h3 class="palette__distribution-heading">Colour Distribution</h3>
                         <div class="palette__distribution-bars palette__distribution-bars--digital-shovel">
                             <div class="palette--digital-shovel-white palette__swatches-item--stroke"></div>
                             <div class="palette--digital-shovel-blue"></div>
@@ -234,19 +235,19 @@
                     </div>
                     <div class="palette__summary-values">
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Pure White</h6>
+                            <p class="palette__values-heading">Pure White</p>
                             <p class="palette__values-body">
                                 Used for backgrounds, text, and general layout.
                             </p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Digital Blue</h6>
+                            <p class="palette__values-heading">Digital Blue</p>
                             <p class="palette__values-body">
                                 Used for calls-to-action, highlights, and notifications.
                             </p>
                         </div>
                         <div class="palette__values-item">
-                            <h6 class="palette__values-heading">Blue Gray</h6>
+                            <p class="palette__values-heading">Blue Gray</p>
                             <p class="palette__values-body">
                                 Used for paragraph text, borders, and subtle backgrounds.
                             </p>
@@ -262,9 +263,9 @@
                 <h2 class="section__heading">Typography</h2>
                 <div class="type">
                     <div class="type__container">
-                        <h4 class="type__heading">Primary Font</h4>
+                        <h3 class="type__heading">Primary Font</h3>
                         <div class="type__container--name">
-                            <h5 class="type__name type__name--inter">Inter</h5>
+                            <h4 class="type__name type__name--inter">Inter</h4>
                             <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
                             <span class="type__chars">abcdefghijklmnopqrstuvwxyz</span>
                             <span class="type__chars">1234567890</span>
@@ -278,29 +279,25 @@
                         </ul>
                         <div class="type__container--body">
                             <p class="type__body">
-                                Inter was chosen for its clean, highly legible forms that
-                                perform excellently at both large and small sizes — critical
-                                for a data-heavy platform displaying mining statistics and
-                                investment figures.
+                                Inter stays legible at the range of sizes used for mining
+                                statistics, investment figures, and supporting text.
                             </p>
                             <p class="type__body">
-                                Its wide range of weights allows for precise typographic
-                                hierarchy without needing an additional typeface for body
-                                content.
+                                Its range of weights makes it easy to create hierarchy without
+                                adding another typeface for body text.
                             </p>
                             <p class="type__body">
-                                The variable font format ensures optimal rendering across all
-                                screen sizes and resolutions.
+                                The variable font also works across screen sizes and resolutions.
                             </p>
                         </div>
                     </div>
                     <div class="divider divider__horizontal divider__horizontal--light-blue"></div>
                     <div class="type__container">
-                        <h4 class="type__heading">Display Font</h4>
+                        <h3 class="type__heading">Display Font</h3>
                         <div class="type__container--name">
-                            <h5 class="type__name type__name--pp-right-grotesque">
+                            <h4 class="type__name type__name--pp-right-grotesque">
                                 Right Grotesque
-                            </h5>
+                            </h4>
                             <span class="type__chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
                             <span class="type__chars">1234567890</span>
                         </div>
@@ -311,10 +308,9 @@
                         </ul>
                         <div class="type__container--body">
                             <p class="type__body">
-                                Right Grotesque, from PangramPangram, in its Black weight in
-                                uppercase, was selected for all display headings. Its bold,
-                                assertive character perfectly captures the strength and scale
-                                of industrial mining infrastructure.
+                                I used PangramPangram's Right Grotesque in Black, set in
+                                uppercase, for display headings. Its heavy letterforms suit the
+                                scale of Digital Shovel's industrial equipment.
                             </p>
                         </div>
                     </div>
@@ -324,12 +320,30 @@
             <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
 
             <!-- Icons -->
-            <div id="iconography" class="container">
+            <div id="iconography" class="container iconography">
                 <h2 class="section__heading">Iconography</h2>
+                <p class="content__body">Sample icons that were created for the Digital Shovel design system and are
+                    used
+                    across all of their software, both internally and commercially.</p>
+                <p class="content__body">Multiple sets of icons were designed to cover different aspects of the brand, ensuring consistency and clarity across the platform.</p>
+                <p class="content__body"></p>
+                <div class="iconography__artwork" aria-hidden="true">
+                    <img class="iconography__image iconography__image--recruitment"
+                        src="img/project/digital-shovel/ds-icons_recruitment.png" width="1920" height="608" alt="" />
+                    <img class="iconography__image iconography__image--pdu-features"
+                        src="img/project/digital-shovel/ds-icons_pdu-features.png" width="1920" height="552" alt="" />
+                    <img class="iconography__image iconography__image--general"
+                        src="img/project/digital-shovel/ds-icons_general.png" width="1920" height="2112" alt="" />
+                    <img class="iconography__image iconography__image--navigation"
+                        src="img/project/digital-shovel/ds-icons_navigation.png" width="1920" height="580" alt="" />
+                    <img class="iconography__image iconography__image--turnkey"
+                        src="img/project/digital-shovel/ds-icons_turnkey.png" width="1920" height="568" alt="" />
+                    <img class="iconography__image iconography__image--psu"
+                        src="img/project/digital-shovel/ds-icons_psu-dashboard.png" width="1920" height="980" alt="" />
+                </div>
                 <!-- Stroke Icons -->
-                <div class="icons__category">
-                    <h4 class="icons__category-heading">Line Icons</h4>
-                    <div class="icons__grid icons__grid--line">
+                <div class="icons__category icons__category--digital-shovel">
+                    <div class="icons__grid icons__grid--line icons__grid--digital-shovel">
                         <img src="img/project/digital-shovel/icons/stroke/dollar.svg" alt="Dollar" />
                         <img src="img/project/digital-shovel/icons/stroke/drag.svg" alt="Drag" />
                         <img src="img/project/digital-shovel/icons/stroke/euro.svg" alt="Euro" />
@@ -362,10 +376,7 @@
                 </div>
 
                 <!-- Stroke & Solid Icons -->
-                <div class="icons__category">
-                    <h4 class="icons__category-heading">
-                        Line &amp; Solid Icons
-                    </h4>
+                <div class="icons__category icons__category--digital-shovel">
                     <div class="icons__grid icons__grid--solid">
                         <img src="img/project/digital-shovel/icons/stroke-and-solid/credit-card.svg"
                             alt="Credit Card Icon" />
@@ -446,9 +457,10 @@
                                 </div>
                                 <div class="browser__url-container">
                                     <div class="browser__url">
-                                        <span>https://digitalshovel.com</span>
-                                        <a target="_blank" href="https://digitalshovel.com/btc"
-                                            class="browser__url-button">Open in New Tab</a>
+                                        <span>https://digitalshovel.com/btc</span>
+                                        <a target="_blank" rel="noopener noreferrer"
+                                            href="https://digitalshovel.com/btc" class="browser__url-button">Open in New
+                                            Tab</a>
                                     </div>
 
                                     <div class="browser__buttons">
@@ -458,14 +470,14 @@
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload"
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload"
                                 poster="/videos/digital-shovel/thumbnails/final.png">
                                 <source src="/videos/digital-shovel/media/ds-homepage-final.webm" type="video/webm" />
                                 <source src="/videos/digital-shovel/media/ds-homepage-final.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
                             </video>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload"
-                                poster="/videos/digital-shovel/thumbnails/draft.png" style="display: none;">
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload"
+                                poster="/videos/digital-shovel/thumbnails/draft.png" hidden>
                                 <source src="/videos/digital-shovel/media/ds-homepage-draft.webm" type="video/webm" />
                                 <source src="/videos/digital-shovel/media/ds-homepage-draft.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
@@ -474,7 +486,7 @@
                                 <button type="button" class="browser__image-open" data-lightbox-trigger
                                     aria-label="Open the old Digital Shovel homepage screenshot in a lightbox">
                                     <img src="img/project/digital-shovel/old-homepage.png"
-                                        alt="Old Digital Shovel Homepage" style="display: none;">
+                                        alt="Old Digital Shovel Homepage" hidden>
                                 </button>
                             </div>
                         </div>
@@ -483,37 +495,27 @@
                                 <span class="caption__title">Digital Shovel Homepage</span>
                                 <div class="caption__body-container">
                                     <p class="caption__heading">
-                                        My task was to redesign the entire website from the ground up. We aimed for a
-                                        <span class="text--bold text--italic text--yellow">clean, modern, and
-                                            accessible design</span> across all devices.
+                                        I redesigned the website for a <span
+                                            class="text--bold text--italic text--yellow">clear, accessible
+                                            experience</span>
+                                        across devices.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
-                                            Our goal for the website was to educate potential clients and hobbyists
-                                            about the
-                                            company's products, services, and connecting them with our sales &
-                                            support
-                                            team.
+                                            The site explains the company's products and services to potential
+                                            clients and hobbyists, and gives them a way to contact sales and support.
                                         </p>
                                         <p class="caption__text">
-                                            Using Figma, I created, scaled, and maintained a design system;
-                                            including
-                                            components, icons, and
-                                            logos used across all Digital Shovel physical and digital products.
+                                            In Figma, I built and maintained a design system of components, icons,
+                                            and logos for Digital Shovel's digital and physical products.
                                         </p>
                                         <p class="caption__text">
-                                            To breathe life into the system and website, I created highly performant
-                                            pseudo-3D animations (using CSS), incorporated GSAP scroll-trigger
-                                            animations, and designed SVG
-                                            illustrations (isometric & flat) with interactive
-                                            experiences.
+                                            I used CSS to create pseudo-3D product views, added GSAP scroll-triggered
+                                            animations, and designed interactive isometric and flat SVG illustrations.
                                         </p>
                                         <p class="caption__text">
-                                            In development, I opted for a static website built with HTML, CSS/SCSS,
-                                            and
-                                            JavaScript. This ensured fast load times, rapid development, instant
-                                            deployment,
-                                            and a seamless user experience.
+                                            I built the site with HTML, CSS/SCSS, and JavaScript. The static setup
+                                            kept it quick to load and straightforward to deploy.
                                         </p>
                                     </div>
                                 </div>
@@ -557,7 +559,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload">
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload">
                                 <source src="/videos/digital-shovel/media/ds-gen3.webm" type="video/webm" />
                                 <source src="/videos/digital-shovel/media/ds-gen3.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
@@ -568,29 +570,22 @@
                                 <span class="caption__title">Primary Product Page(s)</span>
                                 <div class="caption__body-container">
                                     <p class="caption__heading">
-                                        As the main selling point of the company, it was paramount to showcase the
-                                        product's features, specifications, and capabilities in a <span
-                                            class="text--bold text--italic text--yellow">visually engaging and
-                                            interactive manner</span>.
+                                        The product page needed to explain the product's features and specifications
+                                        through a <span class="text--bold text--italic text--yellow">clear, interactive
+                                            presentation</span>.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
-                                            My approach was to design an isometric illustration of the product and
-                                            develop it with an interactive animated exploded view, highlighting its
-                                            internal parts and features.
+                                            I designed an isometric product illustration and an animated exploded
+                                            view that reveals its internal parts.
                                         </p>
                                         <p class="caption__text">
-                                            Additionally, I created product specifications, static/animated
-                                            technical
-                                            data, price ranges, modular configurations, and product manuals to
-                                            inform
-                                            users about its capabilities and performance.
+                                            I also created specification tables, animated technical data, price
+                                            ranges, configuration options, and product manuals.
                                         </p>
                                         <p class="caption__text">
-                                            All interactive and animated elements were designed in Adobe
-                                            Illustrator,
-                                            exported as SVGs, and animated with pure CSS (and minimal JavaScript),
-                                            ensuring optimal performance and responsiveness across all devices.
+                                            I designed the interactive elements in Illustrator, exported them
+                                            as SVGs, and animated them with CSS and a small amount of JavaScript.
                                         </p>
                                     </div>
                                 </div>
@@ -632,7 +627,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload">
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload">
                                 <source src="/videos/digital-shovel/media/ds-bluax.webm" type="video/webm" />
                                 <source src="/videos/digital-shovel/media/ds-bluax.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
@@ -642,35 +637,24 @@
                             <div class="caption">
                                 <span class="caption__title">Secondary Product Page(s)</span>
                                 <div class="caption__body-container">
-                                    <p class="caption__heading">The goal was to maintain a consistent design
-                                        language
-                                        while highlighting the unique features of each product. In this example, an
-                                        <span class="text--bold text--italic text--yellow">e-commerce functionality
-                                            was
-                                            implemented</span> to allow users to purchase products directly from the
-                                        website.
+                                    <p class="caption__heading">The product pages share a consistent layout while
+                                        emphasizing each product's features. The BluAX page also includes <span
+                                            class="text--bold text--italic text--yellow">e-commerce
+                                            functionality</span>,
+                                        so customers can buy directly from the site.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
-                                            Secondary product pages offer photographic demonstrations, as an
-                                            alternative
-                                            to the animated exploded view, focusing on the realistic representation
-                                            of
-                                            the product and its features.
+                                            Unlike the animated exploded view, these pages use product photography to
+                                            show the equipment and its features.
                                         </p>
                                         <p class="caption__text">
-                                            In the BluAX product page, I integrated our Shopify store for an
-                                            all-in-one
-                                            e-commerce experience, allowing users to add items to their cart and
-                                            proceed
-                                            to checkout seamlessly without redirects.
+                                            I integrated the Shopify store into the BluAX page, letting customers add
+                                            items to their cart and check out without leaving the site.
                                         </p>
                                         <p class="caption__text">
-                                            A custom-made branded product manual was also designed and made
-                                            available
-                                            for download, providing users with detailed information about the
-                                            product's
-                                            specifications, features, and usage instructions.
+                                            I also designed a branded product manual with specifications, features,
+                                            and usage instructions, available to download from the page.
                                         </p>
                                     </div>
                                 </div>
@@ -696,12 +680,71 @@
                         </div>
                     </div>
 
+                    <article class="media__item" hidden>
+                        <div class="media__placeholder" role="img" aria-label="MiniPod Manager screenshot placeholder">
+                            <span class="media__placeholder-title">MiniPod Manager</span>
+                            <span class="media__placeholder-note">Product images coming soon</span>
+                        </div>
+                        <div class="media__caption">
+                            <div class="caption">
+                                <span class="caption__title">MiniPod Manager</span>
+                                <div class="caption__body-container">
+                                    <p class="caption__heading">I designed the UI for Digital Shovel's proprietary
+                                        software for remotely managing its mining products.</p>
+                                    <div class="caption__text-container">
+                                        <p class="caption__text">The interface brought product status and management
+                                            controls into one place. Product images coming soon.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="media__item" hidden>
+                        <div class="media__placeholder" role="img"
+                            aria-label="PCB test application screenshot placeholder">
+                            <span class="media__placeholder-title">PCB Test App</span>
+                            <span class="media__placeholder-note">App images coming soon</span>
+                        </div>
+                        <div class="media__caption">
+                            <div class="caption">
+                                <span class="caption__title">PCB Test App</span>
+                                <div class="caption__body-container">
+                                    <p class="caption__heading">I designed an internal web app that automatically
+                                        validated PCB test results as pass or fail.</p>
+                                    <div class="caption__text-container">
+                                        <p class="caption__text">The app automatically marked PCB tests as pass or fail.
+                                            App images coming soon.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="media__item" hidden>
+                        <div class="media__placeholder" role="img"
+                            aria-label="MJML email template screenshot placeholder">
+                            <span class="media__placeholder-title">MJML Emails</span>
+                            <span class="media__placeholder-note">Email previews coming soon</span>
+                        </div>
+                        <div class="media__caption">
+                            <div class="caption">
+                                <span class="caption__title">MJML Emails</span>
+                                <div class="caption__body-container">
+                                    <p class="caption__heading">I built responsive email templates with MJML for Digital
+                                        Shovel's customer communications.</p>
+                                    <div class="caption__text-container">
+                                        <p class="caption__text">The templates adapt to different email clients and
+                                            screen sizes. Previews coming soon.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
 
             <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
-
-
 
             <section id="animations" class="project__animations container" aria-labelledby="animations-heading">
                 <h2 id="animations-heading" class="section__heading">Animations</h2>
@@ -709,6 +752,7 @@
                     <article class="media__item media__item--icons">
                         <div class="media__content media__content--icons">
                             <div class="icons__category animation-icons">
+                                <h3 class="icons__category-heading">Icons</h3>
                                 <div class="animation-icons__grid">
                                     <div class="animation-icons__item">
                                         <div class="animation-icons__artwork">
@@ -825,17 +869,19 @@
                         </div>
                         <div class="media__caption">
                             <div class="caption">
-                                <span class="caption__title">Miner Management App Icons</span>
+                                <span class="caption__title">MiniPod Manager Icons</span>
                                 <div class="caption__body-container">
                                     <p class="caption__heading">
-                                        These animated interface icons were created for Digital Shovel's proprietary miner-management software. <span class="text--bold text--italic text--yellow">On hover or keyboard focus</span> the icons provide subtle visual feedback to the user.
+                                        These animated interface icons were created for Digital Shovel's proprietary
+                                        MiniPod Manager software. On hover or keyboard focus, the scan line sweeps,
+                                        update arrows spin, the location pin bounces, filter controls shift, density
+                                        bars move, columns slide, and the export arrow bobs to give each control a
+                                        visual response.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
-                                            Each icon pairs a familiar miner-management action with a small, purposeful
-                                            motion, helping scanning, updating, locating, filtering, adjusting views,
-                                            and exporting feel clear and responsive. The SVG artwork and GSAP motion
-                                            were designed to keep the feedback lightweight and consistent.
+                                            Each SVG icon uses a brief GSAP animation to show its action, from scanning
+                                            and updating to filtering and exporting.
                                         </p>
                                     </div>
                                 </div>
@@ -859,97 +905,24 @@
                         </div>
                     </article>
 
-                    <article class="media__item media__item--gifs">
-                        <div class="media__content media__content--gifs">
-                            <div class="animation-gifs__grid">
-                                <figure class="animation-gifs__item animation-gifs__item--vertical">
-                                    <div class="animation-gifs__artwork">
-                                        <img src="videos/digital-shovel/media/ds_hosting-promo_160x600_v2.gif"
-                                            alt="Animated vertical Digital Shovel hosting promotion" />
-                                    </div>
-                                    <figcaption>160 × 600</figcaption>
-                                </figure>
-                                <figure class="animation-gifs__item">
-                                    <div class="animation-gifs__artwork">
-                                        <img src="videos/digital-shovel/media/ds_hosting-promo_728x90.gif"
-                                            alt="Animated 728 by 90 Digital Shovel hosting promotion" />
-                                    </div>
-                                    <figcaption>728 × 90</figcaption>
-                                </figure>
-                                <figure class="animation-gifs__item">
-                                    <div class="animation-gifs__artwork">
-                                        <img src="videos/digital-shovel/media/hosting-promo_320x50_20fps_compressed.gif"
-                                            alt="Animated 320 by 50 Digital Shovel hosting promotion" />
-                                    </div>
-                                    <figcaption>320 × 50</figcaption>
-                                </figure>
-                                <figure class="animation-gifs__item">
-                                    <div class="animation-gifs__artwork">
-                                        <img src="videos/digital-shovel/media/hosting-promo_no-bg_970x90_20fps.gif"
-                                            alt="Animated 970 by 90 Digital Shovel hosting promotion with transparent background" />
-                                    </div>
-                                    <figcaption>970 × 90 · transparent</figcaption>
-                                </figure>
-                            </div>
-                        </div>
-                        <div class="media__caption">
-                            <div class="caption">
-                                <span class="caption__title">Animated Hosting Promotions</span>
-                                <div class="caption__body-container">
-                                    <p class="caption__heading">
-                                        <span class="text--bold text--italic text--yellow">One campaign, four formats</span>
-                                        — keeping Digital Shovel's hosting offer recognizable at every size.
-                                    </p>
-                                    <div class="caption__text-container">
-                                        <p class="caption__text">
-                                            From a full-height vertical placement to compact and wide banners, each
-                                            loop adapts the same promotion to its canvas. The set also includes a
-                                            transparent-background version, offering flexibility across placements.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="caption">
-                                <span class="caption__title">Software Used</span>
-                                <ul class="tag__list">
-                                    <li data-tag="figma" class="tag tag__skill">Figma</li>
-                                    <li data-tag="ai" class="tag tag__skill">Illustrator</li>
-                                    <li data-tag="ae" class="tag tag__skill">After Effects</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </article>
-
                     <article class="media__item media__item--wide">
                         <div class="browser">
                             <div class="browser__ui">
-                                <div class="browser__tabs">
-                                    <button type="button" class="browser__tab browser__tab--active">
-                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                d="M10 0C15.5228 0 20 4.47715 20 10C20 15.5228 15.5228 20 10 20C4.47715 20 0 15.5228 0 10C0 4.47715 4.47715 0 10 0ZM8.53027 5.95605C7.86423 5.53977 7 6.01925 7 6.80469V13.1963C7.00035 13.9814 7.86436 14.4601 8.53027 14.0439L13.6436 10.8477C14.2697 10.4559 14.2698 9.54405 13.6436 9.15234L8.53027 5.95605Z"
-                                                fill="white" />
-                                        </svg>
-                                        S250 Assembly
-                                        <span class="text--subtle">(video)</span>
-                                    </button>
-                                </div>
                                 <div class="browser__url-container">
                                     <div class="browser__url">
-                                        <span>Digital Shovel S250 Modular Assembly</span>
-                                        <a target="_blank" href="/videos/digital-shovel/media/S250-assembly.mp4"
+                                        <span>S250 Modular Assembly</span>
+                                        <a target="_blank" rel="noopener noreferrer"
+                                            href="videos/digital-shovel/media/S250-assembly.mp4"
                                             class="browser__url-button">Open in New Tab</a>
                                     </div>
-
-                                    <div class="browser__buttons">
+                                    <div class="browser__buttons" aria-hidden="true">
                                         <div class="browser__button-1"></div>
                                         <div class="browser__button-2"></div>
                                         <div class="browser__button-3"></div>
                                     </div>
                                 </div>
                             </div>
-                            <video muted loop playsinline preload="metadata" controls controlsList="nodownload"
+                            <video muted loop playsinline preload="none" controls controlsList="nodownload"
                                 poster="/videos/digital-shovel/thumbnails/S250-assembly.jpg">
                                 <source src="/videos/digital-shovel/media/S250-assembly.mp4" type="video/mp4" />
                                 Your browser doesn't support embedded videos.
@@ -960,15 +933,12 @@
                                 <span class="caption__title">S250 Modular Assembly</span>
                                 <div class="caption__body-container">
                                     <p class="caption__heading">
-                                        Working directly with the mechanical engineering team, I created one-to-one
-                                        illustrations of the materials used in manufacturing to ensure an
-                                        <span class="text--bold text--italic text--yellow">authentic, factual representation</span>
-                                        of the S250 in both illustration and animation.
+                                        The S250 was our first product to use bolt-in modules. This animation shows
+                                        how its components fit together and how each configuration can be changed.
                                     </p>
                                     <div class="caption__text-container">
                                         <p class="caption__text">
-                                            The S250 could be configured in 1, 2, 3, 8, or more sets to suit
-                                            different needs, with each modular assembly shown accurately.
+                                            Configurations included 1, 2, 3, 8, or more modules.
                                         </p>
                                     </div>
                                 </div>
@@ -983,6 +953,346 @@
                         </div>
                     </article>
                 </div>
+            </section>
+
+            <div class="divider divider__horizontal divider__horizontal--dark-blue"></div>
+
+            <section id="slack-emojis" class="slack-emoji container" aria-labelledby="slack-emoji-heading">
+                <h2 id="slack-emoji-heading" class="section__heading">Slack Emojis</h2>
+                <p class="content__body">
+                    I created this Slack emoji set as a fun initiative to bring the Digital Shovel team together, add
+                    personality to our conversations, and lighten up the work environment. Most emojis came from photos
+                    taken at team events and gatherings, giving teammates something to look forward to and making it a
+                    playful way to strengthen our camaraderie.
+                </p>
+                <ul class="slack-emoji__grid">
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/devil-scot-v4.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:is-it-done-yet:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :is-it-done-yet:"
+                                    aria-describedby="slack-emoji-lore-2">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-2">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">This was my very first emoji. Suggested by our most
+                                    senior engineer who was close with the CEO. He walked in our office while I was
+                                    making it, I
+                                    feared trouble; instead, he loved it and this sparked the emoji tradition.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/angel-scot.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:approved:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :approved:"
+                                    aria-describedby="slack-emoji-lore-1">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-1">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">Only the CEO would use this emoji, and he saved it for
+                                    approving a task's final result.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/disappointed-prasanth_v2.png" alt=""
+                            loading="lazy"><span class="slack-emoji__name">:disappointed:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :disappointed:"
+                                    aria-describedby="slack-emoji-lore-7">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-7">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">During an event, he sat staring into space with a
+                                    disappointed look while a group photo happened behind him. He thought the moment was
+                                    hilarious, so we made it an emoji.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/eating-mark.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:eating:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :eating:"
+                                    aria-describedby="slack-emoji-lore-11">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-11">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">As the person organizing team lunches, I wanted an
+                                    eating emoji, but getting a photo of someone mid-bite was tricky. I caught a
+                                    coworker eating and photoshopped in a pizza to make it unmistakable.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-hugo-mario.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:super-mario:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :super-mario:"
+                                    aria-describedby="slack-emoji-lore-13">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-13">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">One of our most beloved coworkers was always cheerful,
+                                    helpful, and upbeat, much like the video-game hero. His Super Mario Halloween
+                                    costume was a perfect fit, so we made the emoji to capture his spirit. People use
+                                    it as a happy reaction when someone offers help.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/ben-cringe_v2.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:cringe:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :cringe:"
+                                    aria-describedby="slack-emoji-lore-36">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-36">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">This person, similar to <img
+                                        class="slack-emoji__image"
+                                        src="img/project/digital-shovel/emojis/happy-hugo-mario.png" alt=""
+                                        loading="lazy">, one of the company's most beloved and funniest
+                                    coworkers, and he absolutely loved cringe humor. During an event group photo, he
+                                    made this face, and the cringe emoji was born.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-nico.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:office-baby:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :happy-nico:"
+                                    aria-describedby="slack-emoji-lore-19">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-19">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">Nico was the office's youngest, so he became our
+                                    'office baby.' When he dressed up as a baby, the nickname became an emoji.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/nick-shall-we.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:shall-we:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :shall-we:"
+                                    aria-describedby="slack-emoji-lore-26">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-26">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">Whenever it was time to leave, one coworker would
+                                    stand up, look around, and ask, 'Shall we?' It became the office's way of saying it
+                                    was time to head home.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/sleeping-benji.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:sleepy:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :sleepy:"
+                                    aria-describedby="slack-emoji-lore-28">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-28">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">This coworker notoriously loved sleep and often napped
+                                    in the lunchroom during breaks, so he became the sleepy emoji.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/spicy-elisha_v2.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:spicy:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :spicy:"
+                                    aria-describedby="slack-emoji-lore-29">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-29">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">A coworker wanted to prove she could eat a ghost
+                                    pepper and be fine. She swallowed it in one bite; this is her face a few seconds
+                                    later.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/thumps-up-persia-v3.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:thumbs-up:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :thumbs-up:"
+                                    aria-describedby="slack-emoji-lore-32">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-32">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">Our director of operations was behind most projects
+                                    and, after the CEO, was usually the one approving them. This became the
+                                    general-purpose approval emoji.</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/wizard-nick.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:nickify:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :nickify:"
+                                    aria-describedby="slack-emoji-lore-33">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-33">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">Nickified is me: teammates used it when they wanted me
+                                    to make a document or design prettier. It started as 'Prettyfy' and became
+                                    'Nickify.'</p>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/doctor-vahid.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:doctor:</span>
+                        <div class="slack-emoji__info">
+                            <details class="slack-emoji__disclosure" name="slack-emoji-lore">
+                                <summary class="slack-emoji__trigger" aria-label="Background lore for :doctor:"
+                                    aria-describedby="slack-emoji-lore-35">
+                                    <img class="slack-emoji__info-icon" src="img/icons/icon-info.svg" alt="">
+                                </summary>
+                            </details>
+                            <div class="slack-emoji__lore" id="slack-emoji-lore-35">
+                                <strong class="slack-emoji__lore-title">Background Lore</strong>
+                                <p class="slack-emoji__lore-text">The company's most academically accomplished coworker,
+                                    he was the only doctorate holder and had multiple publications from a very young
+                                    age, so we called him Doctor. The emoji came from Halloween, when he dressed as a
+                                    deranged surgeon.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/wizard-prasanth.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:spooky:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/annoyed-matt.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:annoyed:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/chief-vu.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:chief:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/confused-meghal-v3.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:confused:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/disgusted-milu.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:disgusted:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/doubt-prasanth.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:doubtful:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/flex-ice.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:flexing:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-hugo.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-hugo:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-ian.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-ian:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-jack.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-jack:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-liam.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-liam:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-nick.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-nick:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-parth.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-parth:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-prasanth.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-prasanth:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/happy-tirlochan.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:happy-tirlochan:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/huh-person1.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:confused:</span>
+
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/king-benji.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:king:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/laugh-scot.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:laughing:</span>
+
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/scared-jeff.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:scared:</span>
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/surprised-andy.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:surprised:</span>
+
+                    </li>
+                    <li class="slack-emoji__card"><img class="slack-emoji__image"
+                            src="img/project/digital-shovel/emojis/surprised-milan.png" alt="" loading="lazy"><span
+                            class="slack-emoji__name">:surprised:</span>
+
+                    </li>
+                </ul>
             </section>
         </section>
 
@@ -1003,7 +1313,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
-    <script defer src="dist/js/digital-shovel-icons.js"></script>
+    <script defer src="dist/js/digital-shovel-icons.min.js"></script>
 </body>
 
 </html>
