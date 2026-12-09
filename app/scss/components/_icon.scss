@@ -27,7 +27,7 @@
         perspective: 70rem;
         opacity: 0.4;
         transform: translateX(-50%);
-        mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 30%, transparent 85%);
+        mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 10%, transparent 60%);
     }
 
     &__image {
@@ -43,44 +43,44 @@
     // Each panel has its own placement so the composition is easy to adjust.
     &__image--recruitment {
         top: 4rem;
-        right: calc(50% + 16rem);
+        right: calc(50% + 21rem);
         z-index: 2;
         transform: rotate(-10deg);
     }
 
     &__image--pdu-features {
-        top: 10.5rem;
-        right: calc(50% + 17rem);
+        top: 8rem;
+        right: calc(50% + 19rem);
         z-index: 1;
         transform: rotate(-10deg);
     }
 
     &__image--general {
-        top: 17rem;
-        right: calc(50% + 17rem);
+        top: 14rem;
+        right: calc(50% + 15rem);
         opacity: 0.6;
         transform: rotate(-10deg);
     }
 
-    &__image--navigation {
-        top: 18rem;
-        left: calc(50% + 17rem);
-        opacity: 0.6;
-        z-index: 0;
-        transform: rotate(10deg);
-    }
-
     &__image--turnkey {
-        top: 4.5rem;
-        left: calc(50% + 16rem);
+        top: 4rem;
+        left: calc(50% + 21rem);
         z-index: 2;
         transform: rotate(10deg);
     }
 
-    &__image--psu {
+    &__image--navigation {
         top: 8rem;
+        left: calc(50% + 19rem);
         z-index: 1;
-        left: calc(50% + 17rem);
+        transform: rotate(10deg);
+    }
+
+    &__image--psu {
+        top: 12rem;
+        opacity: 0.6;
+        z-index: 0;
+        left: calc(50% + 16rem);
         transform: rotate(10deg);
     }
 
